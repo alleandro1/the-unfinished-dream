@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfinished Dream</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#030108;
+color:#f5d58c;
+font-family:Georgia,serif;
+}
+.stage{
+position:relative;
+min-height:100svh;
+display:grid;
+place-items:center;
+overflow:hidden;
+}
+.curtain{
+position:absolute;
+inset:0;
+background:url('royal-curtain.png') center/100% 100% no-repeat;
+transition:transform 3s ease-in-out;
+}
+.left{clip-path:inset(0 50% 0 0)}
+.right{clip-path:inset(0 0 0 50%)}
+.gate{
+position:relative;
+z-index:3;
+width:min(78%,420px);
+padding:18px 0;
+text-align:center;
+transition:opacity 0.8s;
+animation:appear 2s ease both;
+}
+.monogram{
+width:65%;
+height:clamp(100px,24svh,210px);
+object-fit:contain;
+filter:drop-shadow(0 0 12px #c98a3255);
+}
+h1{
+font-size:clamp(19px,5vw,30px);
+margin:8px 0;
+text-shadow:0 2px 5px black;
+}
+.subtitle{
+font-size:13px;
+letter-spacing:4px;
+}
+.premiere{
+font-style:italic;
+font-size:17px;
+margin:10px 0;
+}
+.divider{
+margin:12px auto;
+color:#ffd98a;
+}
+.story{
+font-size:clamp(15px,4vw,20px);
+font-style:italic;
+line-height:1.5;
+text-shadow:0 2px 6px black;
+}
+.key{
+width:55%;
+height:85px;
+object-fit:contain;
+mix-blend-mode:screen;
+animation:glow 3s infinite alternate;
+}
+label{
+display:block;
+letter-spacing:4px;
+font-size:13px;
+margin:6px 0 12px;
+}
+input,button{
+width:100%;
+padding:13px 8px;
+border:1px solid #eac778;
+border-radius:10px;
+font-family:Georgia,serif;
+}
+input{
+background:#140704dd;
+color:#ffe4aa;
+font-size:16px;
+text-align:center;
+}
+button{
+margin-top:14px;
+background:linear-gradient(#39200d,#100501,#39200d);
+color:#ffe1a0;
+font-size:14px;
+letter-spacing:1px;
+box-shadow:0 0 12px #d99a45;
+cursor:pointer;
+}
+.dedication{
+font-size:18px;
+font-style:italic;
+margin:18px 0 5px;
+}
+.edition{font-size:13px}
+#message{font-size:13px;min-height:16px}
+.universe{
+position:absolute;
+inset:0;
+display:grid;
+place-content:center;
+text-align:center;
+background:radial-gradient(ellipse,#342052,#08091d 55%,#000);
+}
+.universe h2{
+letter-spacing:5px;
+font-weight:normal;
+}
+.star{
+position:absolute;
+background:#ffe8b0;
+border-radius:50%;
+pointer-events:none;
+animation:twinkle 3s infinite alternate;
+}
+.open .gate{
+opacity:0;
+pointer-events:none;
+}
+.open .left{transform:translateX(-51%)}
+.open .right{transform:translateX(51%)}
+.unlock .key{
+animation:turn 1.2s ease forwards;
+}
+@keyframes appear{
+from{opacity:0}
+to{opacity:1}
+}
+@keyframes glow{
+from{filter:brightness(1)}
+to{filter:brightness(1.4)}
+}
+@keyframes turn{
+50%{transform:rotateY(180deg);filter:brightness(2)}
+100%{transform:rotateY(360deg)}
+}
+@keyframes twinkle{
+from{opacity:.15}
+to{opacity:.9}
+}
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage">
+
+<div class="universe">
+<h2>BEYOND REALITY</h2>
+<p><i>A journey between dreams and reality...</i></p>
+</div>
+
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+
+<section class="gate">
+
+<img class="monogram" src="royal-monogram.png" alt="RM">
+
+<h1>THE UNFINISHED DREAM</h1>
+
+<div class="subtitle">BEYOND REALITY</div>
+
+<div class="premiere">
+An Exclusive Private Premiere
+</div>
+
+<div class="divider">────── ✧ ──────</div>
+
+<p class="story">
+Somewhere between dreams and imagination,
+the secret key lies hidden within the story...
+</p>
+
+<img class="key" src="royal-key.png" alt="Secret key">
+
+<form id="form">
+
+<label for="password">THE SECRET KEY</label>
+
+<input id="password" type="password"
+placeholder="Enter your secret key..."
+autocomplete="off" required>
+
+<button type="submit">
+LET THE STORY BEGIN ▶
+</button>
+
+</form>
+
+<div id="message" aria-live="polite"></div>
+
+<div class="dedication">
+Exclusively for Rada
+</div>
+
+<div class="edition">— No. 01/01 —</div>
+
+</section>
+</main>
+
+<script>
+const stage=document.getElementById('stage');
+
+for(let i=0;i<65;i++){
+const star=document.createElement('span');
+star.className='star';
+star.style.left=Math.random()*100+'%';
+star.style.top=Math.random()*100+'%';
+const size=1+Math.random()*2;
+star.style.width=size+'px';
+star.style.height=size+'px';
+star.style.animationDelay=Math.random()*3+'s';
+stage.appendChild(star);
+}
+
+document.getElementById('form')
+.addEventListener('submit',function(e){
+e.preventDefault();
+
+const password=document.getElementById('password')
+.value.trim().toUpperCase();
+
+if(password==='DREAM'){
+document.activeElement.blur();
+stage.classList.add('unlock');
+setTimeout(()=>{
+stage.classList.add('open');
+},1200);
+}else{
+document.getElementById('message').textContent=
+'The secret is still waiting to be discovered...';
+}
+});
+</script>
+
+</body>
+</html>
