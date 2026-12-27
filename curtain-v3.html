@@ -171,11 +171,12 @@ if(value==='IFELLFORYOU'){
 const key=document.querySelector('.key');
 key.style.animation='none';
 key.animate([
-{transform:'rotateY(0deg)',filter:'drop-shadow(0 0 10px gold)'},
-{transform:'rotateY(180deg)',filter:'drop-shadow(0 0 25px gold)'},
-{transform:'rotateY(360deg)',filter:'drop-shadow(0 0 45px gold)'}
+{transform:'translateY(0) rotate(0deg) scale(1)',filter:'drop-shadow(0 0 8px gold)'},
+{transform:'translateY(-12px) rotate(-15deg) scale(1.08)',filter:'drop-shadow(0 0 15px gold)'},
+{transform:'translateY(-20px) rotate(25deg) scale(1.15)',filter:'drop-shadow(0 0 25px gold)'},
+{transform:'translateY(-20px) rotate(0deg) scale(1.15)',filter:'drop-shadow(0 0 40px gold)'}
 ],{
-duration:3000,
+duration:4000,
 easing:'ease-in-out',
 fill:'forwards'
 });
