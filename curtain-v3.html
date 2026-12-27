@@ -4,57 +4,169 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Unfinished Dream</title>
-
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html,body{
+margin:0;
+width:100%;
+height:100%;
+background:#030108;
+color:#f5d58c;
+font-family:Georgia,serif;
 }
-
-html, body {
-  margin: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #030108;
-  color: #f5d58c;
-  font-family: Georgia, serif;
+.stage{
+position:relative;
+width:100%;
+height:100vh;
+height:100dvh;
+overflow:hidden;
+background:url('royal-curtain.png') center/100% 100% no-repeat;
 }
-
-.stage {
-  position: relative;
-  width: 100%;
-  height: 100dvh;
-  background: url('royal-curtain.png') center / 100% 100% no-repeat;
-  overflow: hidden;
+.content{
+position:absolute;
+inset:3% 11%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:space-evenly;
+text-align:center;
+z-index:2;
 }
-
-.content {
-  position: absolute;
-  inset: 3% 10%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-evenly;
-  text-align: center;
-  z-index: 2;
+.monogram{
+width:48%;
+height:23%;
+object-fit:contain;
+filter:drop-shadow(0 0 10px #e9ac4166);
 }
-
-.monogram {
-  width: min(48vw, 25dvh);
-  height: 25dvh;
-  object-fit: contain;
-  filter: drop-shadow(0 0 12px #e9ac4166);
+h1{
+font-size:min(5.2vw,2.9dvh);
+margin:0;
 }
-
-h1 {
-  font-size: min(5.3vw, 3.1dvh);
-  margin: 0;
-  text-shadow: 0 2px 5px black;
+.subtitle{
+font-size:min(3.8vw,2.2dvh);
+letter-spacing:.25em;
 }
-
-.subtitle {
-  font-size: min(4vw, 2.4dvh);
-  letter-spacing: 0.24em;
+.premiere{
+font-size:min(4.7vw,2.6dvh);
+font-style:italic;
 }
-
-.p
+.divider{
+color:#ffd98a;
+font-size:2.8dvh;
+}
+.quote{
+font-size:min(4.5vw,2.5dvh);
+font-style:italic;
+line-height:1.4;
+margin:0;
+}
+.key{
+width:27%;
+height:13%;
+object-fit:contain;
+filter:drop-shadow(0 0 8px #ffc75c88);
+animation:float 4s ease-in-out infinite;
+}
+.label{
+font-size:min(3.5vw,2dvh);
+letter-spacing:.25em;
+}
+input,button{
+width:100%;
+height:7dvh;
+min-height:32px;
+border:1px solid #e8c16d;
+border-radius:12px;
+font-family:Georgia,serif;
+font-size:min(4.3vw,2.4dvh);
+text-align:center;
+color:#ffe2a1;
+background:#150b08df;
+}
+button{
+background:linear-gradient(#39200d,#100805,#39200d);
+box-shadow:0 0 15px #e8b34c55;
+cursor:pointer;
+letter-spacing:.07em;
+}
+.footer{
+font-size:min(4.6vw,2.6dvh);
+font-style:italic;
+}
+.number{
+font-size:min(3.5vw,2dvh);
+}
+#message{
+font-size:min(3.4vw,1.8dvh);
+min-height:2dvh;
+}
+.spark{
+position:absolute;
+width:3px;
+height:3px;
+background:#ffe4a0;
+border-radius:50%;
+box-shadow:0 0 6px gold;
+pointer-events:none;
+animation:rise linear infinite;
+}
+@keyframes rise{
+from{transform:translateY(0);opacity:0}
+30%{opacity:.8}
+to{transform:translateY(-110vh);opacity:0}
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-5px)}
+}
+@media(prefers-reduced-motion:reduce){
+.key,.spark{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="content">
+<img class="monogram" src="royal-monogram.png" alt="RM">
+<h1>THE UNFINISHED DREAM</h1>
+<div class="subtitle">BEYOND REALITY</div>
+<div class="premiere">An Exclusive Private Premiere</div>
+<div class="divider">────── ✧ ──────</div>
+<p class="quote">
+Somewhere between dreams and imagination,
+the secret key lies hidden within the story...
+</p>
+<img class="key" src="royal-key.png" alt="Secret key">
+<div class="label">THE SECRET KEY</div>
+<input id="secret" type="text" placeholder="Enter your secret key..." autocomplete="off" aria-label="Secret key">
+<button id="begin">LET THE STORY BEGIN ▶</button>
+<div id="message" aria-live="polite"></div>
+<div class="footer">Exclusively for Rada</div>
+<div class="number">— No. 01/01 —</div>
+</div>
+</div>
+<script>
+const stage=document.getElementById('stage');
+for(let i=0;i<35;i++){
+const s=document.createElement('span');
+s.className='spark';
+s.style.left=Math.random()*100+'%';
+s.style.top='105%';
+s.style.animationDuration=(6+Math.random()*10)+'s';
+s.style.animationDelay=(-Math.random()*16)+'s';
+stage.appendChild(s);
+}
+function unlock(){
+const value=document.getElementById('secret').value.toUpperCase().replace(/\s+/g,'');
+document.getElementById('message').textContent=
+value==='IFELLFORYOU'
+?'The secret has been discovered...'
+:'The secret is still waiting to be discovered...';
+}
+document.getElementById('begin').addEventListener('click',unlock);
+document.getElementById('secret').addEventListener('keydown',e=>{
+if(e.key==='Enter')unlock();
+});
+</script>
+</body>
+</html>
