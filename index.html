@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfinished Dream – Beyond Reality</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #08051c;
+  color: #eee8ff;
+  font-family: Georgia, serif;
+  overflow: hidden;
+}
+.sky {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 75%, #59377d88, transparent 55%),
+    radial-gradient(ellipse at 80% 40%, #343b9288, transparent 60%),
+    linear-gradient(160deg, #040614, #21133e, #090519);
+}
+.mist {
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(ellipse at 30% 60%, #a88cdb33, transparent 35%),
+    radial-gradient(ellipse at 70% 40%, #736ac944, transparent 40%);
+  filter: blur(35px);
+  animation: drift 18s infinite alternate ease-in-out;
+}
+@keyframes drift {
+  to { transform: translate(12%, -8%) rotate(8deg); }
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 8px #c5b5ff;
+  animation: twinkle 3s infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: .15; }
+  to { opacity: 1; }
+}
+.moon {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: 85px;
+  height: 85px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  box-shadow: -18px 10px 0 0 #eee5ff;
+  filter: drop-shadow(0 0 20px #b9a4ff);
+}
+.content {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 24px 35px;
+  animation: appear 4s ease;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+h1 {
+  font-size: clamp(26px, 7vw, 48px);
+  font-weight: normal;
+  letter-spacing: 5px;
+  line-height: 1.5;
+  text-shadow: 0 0 25px #b6a0ff;
+  margin-bottom: 8px;
+}
+.subtitle {
+  font-size: 23px;
+  font-style: italic;
+  letter-spacing: 3px;
+}
+.symbol {
+  font-size: 30px;
+  margin: 28px;
+}
+.message {
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.8;
+}
+button {
+  margin-top: 30px;
+  padding: 16px 30px;
+  border: 1px solid #c4b3ef;
+  border-radius: 40px;
+  background: #ffffff09;
+  color: #eee8ff;
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: 2px;
+  box-shadow: 0 0 25px #b09aff33;
+  cursor: pointer;
+}
+.edition {
+  margin-top: 35px;
+  font-size: 12px;
+  letter-spacing: 5px;
+  opacity: .6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky" id="sky">
+  <div class="mist"></div>
+  <div class="moon"></div>
+</div>
+
+<main class="content" id="content">
+
+  <h1>THE UNFINISHED<br>DREAM</h1>
+
+  <div class="subtitle">Beyond Reality</div>
+
+  <div class="symbol">✧</div>
+
+  <div class="message">
+    There are places<br>
+    only dreams can reach...
+  </div>
+
+  <button onclick="enterDream()">
+    Enter the Dream
+  </button>
+
+  <div class="edition">01 / 01</div>
+
+</main>
+
+<script>
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 130; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  const size = Math.random() * 2.5 + 0.5;
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.animationDelay = Math.random() * 5 + "s";
+  sky.appendChild(star);
+}
+
+function enterDream() {
+  document.getElementById("content").innerHTML = `
+    <div class="symbol">✧</div>
+    <div class="message">
+      Not everything beautiful can be touched.<br><br>
+      Not everything real can be seen.<br><br>
+      Some things can only be felt...
+    </div>
+    <div class="edition">BEYOND REALITY</div>
+  `;
+}
+</script>
+
+</body>
+</html>
