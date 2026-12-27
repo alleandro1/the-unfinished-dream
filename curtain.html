@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Secret Gate</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#000;
+color:#e8c77e;
+font-family:Georgia,serif;
+overflow:hidden;
+}
+.stage{
+position:fixed;
+inset:0;
+background:radial-gradient(ellipse at center,#332052,#080518 55%,#000);
+}
+.curtain{
+position:absolute;
+top:0;
+width:50.2%;
+height:100%;
+background:
+linear-gradient(90deg,transparent,#0005,transparent),
+repeating-linear-gradient(90deg,
+#200008 0%,#650d26 5%,#a42b43 9%,
+#570b20 15%,#200008 20%);
+box-shadow:inset 0 0 70px #000;
+transition:transform 4s ease-in-out;
+z-index:2;
+}
+.left{left:0;border-right:2px solid #b18a43}
+.right{right:0;border-left:2px solid #b18a43}
+.valance{
+position:absolute;
+top:0;
+width:100%;
+height:65px;
+background:linear-gradient(#280008,#831831,#30000c);
+border-bottom:8px ridge #d6b66a;
+border-radius:0 0 50% 50%;
+z-index:4;
+transition:transform 3s;
+}
+.content{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:88%;
+max-width:420px;
+text-align:center;
+z-index:5;
+text-shadow:0 2px 12px #000;
+animation:appear 4s both;
+transition:opacity 1s;
+}
+.crown{font-size:60px;color:#e8c77e}
+.monogram{
+font-size:100px;
+letter-spacing:-9px;
+background:linear-gradient(#fff1b0,#b88a35,#f9df94);
+-webkit-background-clip:text;
+color:transparent;
+filter:drop-shadow(0 3px 4px #000);
+}
+.rose{font-size:46px;margin:8px}
+h1{font-size:20px;letter-spacing:4px}
+.subtitle{font-size:11px;letter-spacing:4px}
+p{font-size:17px;font-style:italic;line-height:1.7}
+.line{
+height:1px;
+background:linear-gradient(90deg,transparent,#e8c77e,transparent);
+margin:20px 0;
+}
+input,button{
+width:100%;
+padding:15px;
+margin-top:12px;
+border:1px solid #c7a35a;
+font-family:Georgia,serif;
+}
+input{
+background:#120007bb;
+color:#f5dfac;
+text-align:center;
+font-size:16px;
+}
+button{
+background:linear-gradient(#f5dda0,#b88b3c);
+color:#260009;
+letter-spacing:2px;
+font-weight:bold;
+cursor:pointer;
+}
+.key{font-size:28px;animation:glow 2s infinite}
+#error{font-size:13px;min-height:20px}
+.dust{
+position:absolute;
+width:3px;height:3px;
+border-radius:50%;
+background:#ffe5a0;
+box-shadow:0 0 8px gold;
+z-index:3;
+animation:float 5s infinite alternate;
+}
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+box-shadow:0 0 8px #fff;
+animation:glow 3s infinite alternate;
+}
+.open .left{transform:translateX(-102%)}
+.open .right{transform:translateX(102%)}
+.open .valance{transform:translateY(-110%)}
+.open .content{opacity:0;pointer-events:none}
+.universe{
+position:absolute;
+top:50%;width:100%;
+text-align:center;
+opacity:0;
+transition:opacity 3s 2s;
+letter-spacing:5px;
+}
+.open .universe{opacity:1}
+@keyframes appear{
+from{opacity:0}to{opacity:1}
+}
+@keyframes glow{
+50%{opacity:.4}
+100%{opacity:1}
+}
+@keyframes float{
+from{transform:translateY(25px);opacity:.2}
+to{transform:translateY(-45px);opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+<div id="stars"></div>
+
+<div class="universe">
+<h1>BEYOND REALITY</h1>
+<p>A journey between dreams and reality...</p>
+</div>
+
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+<div class="valance"></div>
+<div id="dust"></div>
+
+<div class="content">
+<div class="crown">&#9819;</div>
+<div class="monogram">RM</div>
+<div class="rose">🌹</div>
+
+<h1>THE UNFINISHED DREAM</h1>
+<div class="subtitle">THE SECRET GATE</div>
+
+<div class="line"></div>
+
+<p>Somewhere between dreams and imagination,
+the secret key lies hidden within the story...</p>
+
+<div class="key">⚿</div>
+
+<form id="gate">
+<input id="password" type="password"
+placeholder="Enter the secret key"
+autocomplete="off">
+<button type="submit">LET THE STORY BEGIN</button>
+</form>
+
+<div id="error"></div>
+<div class="subtitle">EXCLUSIVE EDITION · 01/01</div>
+</div>
+</div>
+
+<script>
+for(let i=0;i<65;i++){
+let d=document.createElement('div');
+d.className='dust';
+d.style.left=Math.random()*100+'%';
+d.style.top=Math.random()*100+'%';
+d.style.animationDelay=Math.random()*5+'s';
+document.getElementById('dust').appendChild(d);
+}
+
+for(let i=0;i<200;i++){
+let s=document.createElement('div');
+s.className='star';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.width=s.style.height=(Math.random()*2+1)+'px';
+s.style.animationDelay=Math.random()*3+'s';
+document.getElementById('stars').appendChild(s);
+}
+
+document.getElementById('gate').onsubmit=function(e){
+e.preventDefault();
+let key=document.getElementById('password').value.trim().toUpperCase();
+if(key==='DREAM'){
+document.getElementById('stage').classList.add('open');
+}else{
+document.getElementById('error').textContent=
+'The secret remains hidden...';
+}
+};
+</script>
+</body>
+</html>
