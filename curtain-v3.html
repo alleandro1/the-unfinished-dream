@@ -26,28 +26,20 @@ background:#030108;
 .stage::after{
 content:'';
 position:absolute;
-top:0;
-width:50%;
-height:100%;
-background-size:100% 100%;
-background-repeat:no-repeat;
+inset:0;
+background:url('royal-curtain.png') center / 100% 100% no-repeat;
 z-index:1;
-transition:transform 5s ease-in-out;
 pointer-events:none;
 }
 .stage::before{
-left:0;
-background-image:url('curtain-left.png');
+clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,37% 10%,10% 47%,21% 91%,79% 91%,90% 47%,63% 10%,37% 10%);
 }
 .stage::after{
-right:0;
-background-image:url('curtain-right.png');
-}
-.stage.open::before{
-transform:translateX(-100%);
+clip-path:polygon(37% 10%,63% 10%,90% 47%,79% 91%,21% 91%,10% 47%);
+transition:clip-path 5s ease-in-out;
 }
 .stage.open::after{
-transform:translateX(100%);
+clip-path:polygon(37% 10%,37% 10%,10% 47%,21% 91%,21% 91%,10% 47%);
 }
 .content{
 position:absolute;
