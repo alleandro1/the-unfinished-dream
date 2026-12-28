@@ -21,49 +21,39 @@ width:100%;
 height:100vh;
 height:100dvh;
 overflow:hidden;
-isolation:isolate;
 background:#030108;
-}
-#cosmos{
-position:absolute;
-inset:0;
-width:100%;
-height:100%;
-z-index:0;
 }
 .curtain{
 position:absolute;
 top:0;
+width:51%;
 height:100%;
-width:63%;
-z-index:1;
+object-fit:fill;
+z-index:3;
 pointer-events:none;
 transition:transform 7s cubic-bezier(.65,0,.2,1);
 }
 .left{
-left:-5%;
-transform-origin:left center;
+left:0;
 }
 .right{
-right:-5%;
-transform-origin:right center;
+right:0;
 }
 .stage.open .left{
-transform:translateX(-110%) scaleX(.7);
+transform:translateX(-105%);
 }
 .stage.open .right{
-transform:translateX(110%) scaleX(.7);
+transform:translateX(105%);
 }
-.frame{
+.royal{
 position:absolute;
 inset:0;
 background:url('royal-curtain.png') center / 100% 100% no-repeat;
-clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,37% 10%,10% 47%,21% 91%,79% 91%,90% 47%,63% 10%,37% 10%);
-z-index:2;
+z-index:4;
 pointer-events:none;
-transition:opacity 4s ease;
+transition:opacity 2s ease;
 }
-.stage.travel .frame{
+.stage.reveal .royal{
 opacity:0;
 }
 .content{
@@ -74,14 +64,13 @@ flex-direction:column;
 align-items:center;
 justify-content:space-evenly;
 text-align:center;
-z-index:4;
+z-index:5;
 transition:opacity 2s ease;
 }
-.stage.open .content{
+.stage.reveal .content{
 opacity:0;
 pointer-events:none;
-}
-.monogram{
+}.monogram{
 width:48%;
 height:23%;
 object-fit:contain;
@@ -114,7 +103,7 @@ width:27%;
 height:13%;
 object-fit:contain;
 scale:1.7;
-filter:drop-shadow(0 0 8px #ffc75c88);
+filter:drop-shadow(0 0 8px gold);
 animation:float 4s ease-in-out infinite;
 }
 .label{
@@ -134,4 +123,209 @@ color:#ffe2a1;
 background:#150b08df;
 }
 button{
-background:linear-gradient
+background:linear-gradient(#39200d,#100805,#39200d);
+box-shadow:0 0 15px #e8b34c55;
+cursor:pointer;
+letter-spacing:.07em;
+}
+.footer{
+transform:translateY(18px);
+text-shadow:0 0 4px #000,0 2px 6px #000;
+font-size:min(4.6vw,2.6dvh);
+font-style:italic;
+}
+.number{
+transform:translateY(12px);
+text-shadow:0 2px 5px #000;
+font-size:min(3.5vw,2dvh);
+}
+#message{
+font-size:min(3.4vw,1.8dvh);
+min-height:2dvh;
+}
+.spark{
+position:absolute;
+width:3px;
+height:3px;
+background:#ffe4a0;
+border-radius:50%;
+box-shadow:0 0 8px gold;
+pointer-events:none;
+z-index:6;
+animation:rise linear infinite;
+}
+@keyframes rise{
+from{transform:translateY(0);opacity:0}
+30%{opacity:.8}
+to{transform:translateY(-110vh);opacity:0}
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-5px)}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<canvas id="cosmos" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;"></canvas>
+<img class="curtain left" src="curtain-left.png" alt="">
+<img class="curtain right" src="curtain-right.png" alt="">
+<div class="royal"></div>
+<div class="content">
+<img class="monogram" src="royal-monogram.png" alt="RM">
+<h1>THE UNFINISHED DREAM</h1>
+<div class="subtitle">BEYOND REALITY</div>
+<div class="premiere">An Exclusive Private Premiere</div>
+<div class="divider">────── ✧ ──────</div>
+<p class="quote">
+Somewhere between dreams and imagination,
+the secret key lies hidden within the story...
+</p>
+<img class="key" src="royal-key.png" alt="Secret key">
+<div class="label">THE SECRET KEY</div>
+<input id="secret" type="text" placeholder="Enter your secret key..." autocomplete="off" aria-label="Secret key">
+<button id="begin">LET THE STORY BEGIN ▶</button>
+<div id="message" aria-live="polite"></div>
+<div class="footer">Exclusively for Rada</div>
+<div class="number">— No. 01/01 —</div>
+</div>
+</div>
+<script>
+ const stage=document.getElementById('stage');
+let unlocked=false;
+
+for(let i=0;i<35;i++){
+const s=document.createElement('span');
+s.className='spark';
+s.style.left=Math.random()*100+'%';
+s.style.top='105%';
+s.style.animationDuration=(6+Math.random()*10)+'s';
+s.style.animationDelay=(-Math.random()*16)+'s';
+stage.appendChild(s);
+}
+
+function music(){
+try{
+const audio=new (window.AudioContext||window.webkitAudioContext)();
+audio.resume().then(()=>{
+const notes=[261.63,329.63,392,523.25,440,392,329.63,293.66,349.23,440,587.33,523.25];
+notes.forEach((freq,i)=>{
+const tone=audio.createOscillator();
+const gain=audio.createGain();
+const t=audio.currentTime+i*1.3;
+tone.type='sine';
+tone.frequency.value=freq;
+gain.gain.setValueAtTime(.001,t);
+gain.gain.exponentialRampToValueAtTime(.12,t+.15);
+gain.gain.exponentialRampToValueAtTime(.001,t+3);
+tone.connect(gain);
+gain.connect(audio.destination);
+tone.start(t);
+tone.stop(t+3.1);
+});
+}).catch(()=>{});
+}catch(e){}
+}
+
+function unlock(){
+if(unlocked)return;
+const value=document.getElementById('secret').value.toUpperCase().replace(/\s+/g,'');
+const message=document.getElementById('message');
+if(value!=='IFELLFORYOU'){
+message.textContent='The secret is still waiting to be discovered...';
+return;
+}
+unlocked=true;
+document.getElementById('begin').
+disabled=true;
+document.getElementById('secret').blur();
+message.textContent='The secret has been discovered...';
+music();
+
+const key=document.querySelector('.key');
+key.style.animation='none';
+key.animate([
+{transform:'rotate(0deg)'},
+{transform:'rotate(-25deg)'},
+{transform:'rotate(35deg)'},
+{transform:'rotate(0deg)'}
+],{
+duration:3500,
+easing:'ease-in-out',
+fill:'forwards'
+});
+
+setTimeout(()=>{
+key.src='royal-key-open.png';
+key.style.filter='drop-shadow(0 0 30px gold)';
+},3500);
+
+setTimeout(()=>{
+stage.classList.add('reveal');
+},5500);
+
+setTimeout(()=>{
+stage.classList.add('open');
+},7500);
+}
+
+document.getElementById('begin').addEventListener('click',unlock);
+document.getElementById('secret').addEventListener('keydown',e=>{
+if(e.key==='Enter')unlock();
+});
+  const cosmos=stage.querySelector('canvas');
+
+if(cosmos){
+const ctx=cosmos.getContext('2d');
+let w,h;
+
+function resize(){
+w=cosmos.width=stage.clientWidth;
+h=cosmos.height=stage.clientHeight;
+}
+
+resize();
+window.addEventListener('resize',resize);
+
+const stars=Array.from({length:450},()=>({
+x:(Math.random()-.5)*2000,
+y:(Math.random()-.5)*2000,
+z:Math.random()*1500+1
+}));
+
+function fly(){
+const opened=stage.classList.contains('open');
+
+const gradient=ctx.createRadialGradient(
+w/2,h/2,0,w/2,h/2,Math.max(w,h)
+);
+
+gradient.addColorStop(0,'#39205e');
+gradient.addColorStop(.5,'#160d30');
+gradient.addColorStop(1,'#030108');
+
+ctx.fillStyle=gradient;
+ctx.fillRect(0,0,w,h);
+
+stars.forEach(s=>{
+s.z-=opened?5:.3;
+if(s.z<1)s.z=1500;
+
+const k=350/s.z;
+const x=s.x*k+w/2;
+const y=s.y*k+h/2;
+
+ctx.beginPath();
+ctx.arc(x,y,Math.min(3,Math.max(.3,k)),0,Math.PI*2);
+ctx.fillStyle='#fff1cf';
+ctx.fill();
+});
+
+requestAnimationFrame(fly);
+}
+
+fly();
+}
+</script>
+</body>
+</html>
