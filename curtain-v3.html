@@ -29,8 +29,7 @@ position:absolute;
 top:0;
 width:50%;
 height:100%;
-background-image:url('royal-curtain.png');
-background-size:200% 100%;
+background-size:100% 100%;
 background-repeat:no-repeat;
 z-index:1;
 transition:transform 5s ease-in-out;
@@ -38,11 +37,11 @@ pointer-events:none;
 }
 .stage::before{
 left:0;
-background-position:left center;
+background-image:url('curtain-left.png');
 }
 .stage::after{
 right:0;
-background-position:right center;
+background-image:url('curtain-right.png');
 }
 .stage.open::before{
 transform:translateX(-100%);
