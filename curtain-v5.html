@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfinished Dream</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+margin:0;
+width:100%;
+height:100%;
+background:#030108;
+color:#f5d58c;
+font-family:Georgia,serif;
+}
+.stage{
+position:relative;
+width:100%;
+height:100vh;
+height:100dvh;
+overflow:hidden;
+background:#030108;
+}
+.stage::before,
+.stage::after{
+content:'';
+position:absolute;
+inset:0;
+background:url('royal-curtain.png') center / 100% 100% no-repeat;
+z-index:1;
+pointer-events:none;
+}
+.stage::before{
+clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,37% 10%,10% 47%,21% 91%,79% 91%,90% 47%,63% 10%,37% 10%);
+}
+.stage::after{
+clip-path:polygon(37% 10%,63% 10%,90% 47%,79% 91%,21% 91%,10% 47%,37% 10%,50% 10%,50% 47%,50% 91%,50% 91%,50% 47%,50% 10%);
+transition:clip-path 5s ease-in-out;
+}
+.stage.open::after{
+clip-path:polygon(37% 10%,63% 10%,90% 47%,79% 91%,21% 91%,10% 47%,37% 10%,37% 10%,10% 47%,21% 91%,79% 91%,90% 47%,63% 10%);
+}
+.content{
+position:absolute;
+inset:3% 11%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:space-evenly;
+text-align:center;
+z-index:2;
+transition:opacity 2s ease-in-out; 
+}
+.stage.open .content{
+opacity:0;
+pointer-events:none;
+}  
+.monogram{
+width:48%;
+height:23%;
+object-fit:contain;
+filter:drop-shadow(0 0 10px #e9ac4166);
+}
+h1{
+font-size:min(5.2vw,2.9dvh);
+margin:0;
+}
+.subtitle{
+font-size:min(3.8vw,2.2dvh);
+letter-spacing:.25em;
+}
+.premiere{
+font-size:min(4.7vw,2.6dvh);
+font-style:italic;
+}
+.divider{
+color:#ffd98a;
+font-size:2.8dvh;
+}
+.quote{
+font-size:min(4.5vw,2.5dvh);
+font-style:italic;
+line-height:1.4;
+margin:0;
+}
+.key{
+width:27%;
+height:13%;
+object-fit:contain;
+scale:1.7;
+filter:drop-shadow(0 0 8px #ffc75c88);
+animation:float 4s ease-in-out infinite;
+}
+.label{
+font-size:min(3.5vw,2dvh);
+letter-spacing:.25em;
+}
+input,button{
+width:100%;
+height:7dvh;
+min-height:32px;
+border:1px solid #e8c16d;
+border-radius:12px;
+font-family:Georgia,serif;
+font-size:min(4.3vw,2.4dvh);
+text-align:center;
+color:#ffe2a1;
+background:#150b08df;
+}
+button{
+background:linear-gradient(#39200d,#100805,#39200d);
+box-shadow:0 0 15px #e8b34c55;
+cursor:pointer;
+letter-spacing:.07em;
+}
+.footer{
+transform:translateY(18px);
+text-shadow:0 0 4px #000,0 2px 6px #000;
+font-size:min(4.6vw,2.6dvh);
+font-style:italic;
+}
+.number{
+transform:translateY(12px);
+text-shadow:0 2px 5px #000;
+font-size:min(3.5vw,2dvh);
+}
+#message{
+font-size:min(3.4vw,1.8dvh);
+min-height:2dvh;
+}
+.spark{
+position:absolute;
+width:3px;
+height:3px;
+background:#ffe4a0;
+border-radius:50%;
+box-shadow:0 0 6px gold;
+pointer-events:none;
+animation:rise linear infinite;
+}
+@keyframes rise{
+from{transform:translateY(0);opacity:0}
+30%{opacity:.8}
+to{transform:translateY(-110vh);opacity:0}
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-5px)}
+}
+@media(prefers-reduced-motion:reduce){
+.key,.spark{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="content">
+<img class="monogram" src="royal-monogram.png" alt="RM">
+<h1>THE UNFINISHED DREAM</h1>
+<div class="subtitle">BEYOND REALITY</div>
+<div class="premiere">An Exclusive Private Premiere</div>
+<div class="divider">────── ✧ ──────</div>
+<p class="quote">
+Somewhere between dreams and imagination,
+the secret key lies hidden within the story...
+</p>
+<img class="key" src="royal-key.png" alt="Secret key">
+<div class="label">THE SECRET KEY</div>
+<input id="secret" type="text" placeholder="Enter your secret key..." autocomplete="off" aria-label="Secret key">
+<button id="begin">LET THE STORY BEGIN ▶</button>
+<div id="message" aria-live="polite"></div>
+<div class="footer">Exclusively for Rada</div>
+<div class="number">— No. 01/01 —</div>
+</div>
+</div>
+<script>
+const stage=document.getElementById('stage');
+for(let i=0;i<35;i++){
+const s=document.createElement('span');
+s.className='spark';
+s.style.left=Math.random()*100+'%';
+s.style.top='105%';
+s.style.animationDuration=(6+Math.random()*10)+'s';
+s.style.animationDelay=(-Math.random()*16)+'s';
+stage.appendChild(s);
+}
+function unlock(){
+const value=document.getElementById('secret').value.toUpperCase().replace(/\s+/g,'');
+document.getElementById('message').textContent=
+value==='IFELLFORYOU'
+?'The secret has been discovered...'
+:'The secret is still waiting to be discovered...';
+if(value==='IFELLFORYOU'){
+try {
+const audio=new (window.AudioContext||window.webkitAudioContext)();
+audio.resume().then(()=>{
+const start=audio.currentTime+4.4;
+[1800,2700,880,1320,1760].forEach((freq,i)=>{
+const tone=audio.createOscillator();
+const gain=audio.createGain();
+const t=start+(i<2?0:0.15+(i-2)*0.18);
+tone.type=i<2?'triangle':'sine';
+tone.frequency.value=freq;
+gain.gain.setValueAtTime(0.001,t);
+gain.gain.exponentialRampToValueAtTime(0.07,t+0.01);
+gain.gain.exponentialRampToValueAtTime(0.001,t+(i<2?0.08:0.8));
+tone.connect(gain);
+gain.connect(audio.destination);
+tone.start(t);
+tone.stop(t+1);
+});
+}).catch(()=>{});
+}catch(e){}
+const key=document.querySelector('.key');
+key.style.animation='none';
+key.animate([
+{transform:'translateY(0) rotate(0deg)'},
+{transform:'translateY(-8px) rotate(-12deg)'},
+{transform:'translateY(-10px) rotate(15deg)'},
+{transform:'translateY(0) rotate(0deg)'}
+],{
+duration:4000,
+easing:'ease-in-out',
+fill:'forwards'
+}).finished.then(()=>{
+key.animate([
+{opacity:1},
+{opacity:0}
+],{duration:400}).finished.then(()=>{
+key.src='royal-key-open.png';
+key.animate([
+{opacity:0,filter:'drop-shadow(0 0 5px gold)'},
+{opacity:1,filter:'drop-shadow(0 0 25px gold)'}
+],{duration:1000,fill:'forwards'}).finished.then(()=>{
+key.animate([
+{filter:'drop-shadow(0 0 15px gold)'},
+{filter:'drop-shadow(0 0 40px gold)'},
+{filter:'drop-shadow(0 0 15px gold)'}
+],{
+duration:2000,
+iterations:Infinity,
+easing:'ease-in-out'
+});
+setTimeout(()=>{
+document.querySelector('.stage').classList.add('open');
+},3000);  
+});
+});
+});
+  }
+}
+document.getElementById('begin').addEventListener('click',unlock);
+document.getElementById('secret').addEventListener('keydown',e=>{
+if(e.key==='Enter')unlock();
+});
+</script>
+</body>
+</html>
