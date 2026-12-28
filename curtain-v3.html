@@ -36,10 +36,10 @@ clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,37% 10%,10% 47%,21% 91%,79% 91
 }
 .stage::after{
 clip-path:polygon(37% 10%,63% 10%,90% 47%,79% 91%,21% 91%,10% 47%,37% 10%,50% 10%,50% 47%,50% 91%,50% 91%,50% 47%,50% 10%);
-transition:clip-path 5s ease-in-out;
+transition:opacity 5s ease-in-out;
 }
 .stage.open::after{
-clip-path:polygon(37% 10%,63% 10%,90% 47%,79% 91%,21% 91%,10% 47%,37% 10%,37% 10%,10% 47%,21% 91%,79% 91%,90% 47%,63% 10%);
+opacity:0;
 }
 .content{
 position:absolute;
