@@ -302,6 +302,31 @@ ctx.shadowBlur=0;
 requestAnimationFrame(flyThroughSpace);
 }
 flyThroughSpace();
+const cinemaStage = document.querySelector('.stage');
+
+const cinemaObserver = new MutationObserver(()=>{
+  if(cinemaStage.classList.contains('open')){
+    cinemaObserver.disconnect();
+
+    setTimeout(()=>{
+      cinemaStage.animate([
+        {transform:'scale(1)'},
+        {transform:'scale(1.15)',offset:.3},
+        {transform:'scale(2.2)'},
+        {transform:'scale(4)'}
+      ],{
+        duration:6500,
+        easing:'ease-in-out',
+        fill:'forwards'
+      });
+    },5000);
+  }
+});
+
+cinemaObserver.observe(cinemaStage,{
+  attributes:true,
+  attributeFilter:['class']
+});
 </script>
 </body>
 </html>
