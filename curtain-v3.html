@@ -30,16 +30,21 @@ inset:0;
 background:url('royal-curtain.png') center / 100% 100% no-repeat;
 z-index:1;
 pointer-events:none;
+transition:transform 6s cubic-bezier(.65,0,.2,1);
 }
 .stage::before{
-clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,37% 10%,10% 47%,21% 91%,79% 91%,90% 47%,63% 10%,37% 10%);
+clip-path:inset(0 50% 0 0);
+transform-origin:left center;
 }
 .stage::after{
-clip-path:polygon(37% 10%,63% 10%,90% 47%,79% 91%,21% 91%,10% 47%,37% 10%,50% 10%,50% 47%,50% 91%,50% 91%,50% 47%,50% 10%);
-transition:opacity 5s ease-in-out;
+clip-path:inset(0 0 0 50%);
+transform-origin:right center;
+}
+.stage.open::before{
+transform:translateX(-52%);
 }
 .stage.open::after{
-opacity:0;
+transform:translateX(52%);
 }
 .content{
 position:absolute;
@@ -309,7 +314,7 @@ const cinemaObserver = new MutationObserver(()=>{
     cinemaObserver.disconnect();
 
     setTimeout(()=>{
-      cinemaStage.animate([
+     cosmos.animate([ 
         {transform:'scale(1)'},
         {transform:'scale(1.15)',offset:.3},
         {transform:'scale(2.2)'},
@@ -319,7 +324,7 @@ const cinemaObserver = new MutationObserver(()=>{
         easing:'ease-in-out',
         fill:'forwards'
       });
-    },5000);
+    },7000);
   }
 });
 
