@@ -254,6 +254,54 @@ document.getElementById('begin').addEventListener('click',unlock);
 document.getElementById('secret').addEventListener('keydown',e=>{
 if(e.key==='Enter')unlock();
 });
+ const cosmos = document.createElement('canvas');
+cosmos.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+document.querySelector('.stage').prepend(cosmos);
+
+const ctx = cosmos.getContext('2d');
+let w,h;
+function resizeCosmos(){
+w = cosmos.width = cosmos.clientWidth;
+h = cosmos.height = cosmos.clientHeight;
+}
+resizeCosmos();
+window.addEventListener('resize',resizeCosmos);
+
+const stars3D = Array.from({length:500},()=>({
+x:(Math.random()-.5)*2000,
+y:(Math.random()-.5)*2000,
+z:Math.random()*1500+1
+}));
+
+function flyThroughSpace(){
+ctx.fillStyle='#030108';
+ctx.fillRect(0,0,w,h);
+
+const nebula = ctx.createRadialGradient(w*.5,h*.45,0,w*.5,h*.45,w*.8);
+nebula.addColorStop(0,'#39205e');
+nebula.addColorStop(.5,'#160d30');
+nebula.addColorStop(1,'#030108');
+ctx.fillStyle=nebula;
+ctx.fillRect(0,0,w,h);
+
+stars3D.forEach(s=>{
+s.z-=2;
+if(s.z<1)s.z=1500;
+const k=350/s.z;
+const x=s.x*k+w/2;
+const y=s.y*k+h/2;
+const r=Math.min(3,Math.max(.3,k));
+ctx.beginPath();
+ctx.arc(x,y,r,0,Math.PI*2);
+ctx.fillStyle='#fff1cf';
+ctx.shadowColor='#c5aaff';
+ctx.shadowBlur=8;
+ctx.fill();
+});
+ctx.shadowBlur=0;
+requestAnimationFrame(flyThroughSpace);
+}
+flyThroughSpace();
 </script>
 </body>
 </html>
