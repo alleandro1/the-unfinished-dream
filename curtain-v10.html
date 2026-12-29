@@ -503,7 +503,57 @@ chapter3.animate([
 ],{
 duration:10000,
 fill:'forwards'
+});setTimeout(()=>{
+const positions=[
+[18,23],[49,18],[80,27],
+[32,36],[65,40],[15,49],
+[83,53],[42,57],[23,68],
+[70,70],[48,79]
+];
+
+positions.forEach(([x,y],i)=>{
+const star=document.createElement('button');
+star.textContent='✦';
+star.setAttribute('aria-label','Secret star '+(i+1));
+star.style.cssText=`
+position:fixed;
+left:${x}%;
+top:${y}%;
+transform:translate(-50%,-50%);
+width:44px;
+height:44px;
+padding:0;
+background:transparent;
+border:0;
+color:#ffe4a0;
+font-size:22px;
+text-shadow:0 0 8px gold,0 0 18px #c9a45c;
+z-index:10000;
+opacity:0;
+cursor:pointer;
+`;
+document.body.appendChild(star);
+
+star.animate([
+{opacity:0},
+{opacity:1}
+],{
+duration:1800,
+delay:i*350,
+fill:'forwards'
 });
+
+star.animate([
+{transform:'translate(-50%,-50%) scale(0.85)'},
+{transform:'translate(-50%,-50%) scale(1.15)'},
+{transform:'translate(-50%,-50%) scale(0.85)'}
+],{
+duration:2600+i*130,
+iterations:Infinity,
+easing:'ease-in-out'
+});
+});
+},10000);
 },21000);
 },15000);
 }
