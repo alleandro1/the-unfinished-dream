@@ -385,7 +385,18 @@ glow.addColorStop(1,'transparent');
 
 ctx.fillStyle=glow;
 ctx.fillRect(0,0,1200,1200);
-
+for(let n=0;n<24;n++){
+const a=n*Math.PI/12;
+const r=180+Math.random()*250;
+const nx=600+Math.cos(a)*r;
+const ny=600+Math.sin(a)*r*0.65;
+const mist=ctx.createRadialGradient(nx,ny,0,nx,ny,140);
+mist.addColorStop(0,'rgba(125,90,220,0.045)');
+mist.addColorStop(0.5,'rgba(65,110,210,0.025)');
+mist.addColorStop(1,'transparent');
+ctx.fillStyle=mist;
+ctx.fillRect(nx-140,ny-140,280,280);
+}
 const colors=[
 '#ffffff',
 '#fff0ce',
