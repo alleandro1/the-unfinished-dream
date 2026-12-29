@@ -294,6 +294,19 @@ opacity:${0.2+Math.random()*0.8};
 box-shadow:0 0 ${size*2}px #b9caff;
 `;
 sky.appendChild(star);
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+const brightness=parseFloat(star.style.opacity);
+star.animate([
+{opacity:brightness},
+{opacity:brightness*0.25},
+{opacity:brightness}
+],{
+duration:2500+Math.random()*5000,
+delay:Math.random()*4000,
+iterations:Infinity,
+easing:'ease-in-out'
+});
+}
 }
 
 new MutationObserver(()=>{
