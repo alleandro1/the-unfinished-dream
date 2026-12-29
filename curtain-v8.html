@@ -358,51 +358,68 @@ easing:'ease-in-out'
 });
 },13000);setTimeout(()=>{
 const galaxy=document.createElement('canvas');
-galaxy.width=600;
-galaxy.height=600;
+galaxy.width=1200;
+galaxy.height=1200;
 galaxy.style.cssText=`
 position:absolute;
 left:50%;
 top:50%;
-width:65%;
+width:24%;
 height:auto;
 transform:translate(-50%,-50%);
 pointer-events:none;
 opacity:0;
-transition:opacity 5s ease;
+transition:opacity 6s ease;
 `;
+
 sky.appendChild(galaxy);
+sky.style.background='radial-gradient(ellipse at center,#100d24 0%,#050713 55%,#010208 100%)';
 
 const ctx=galaxy.getContext('2d');
 
-const glow=ctx.createRadialGradient(300,300,0,300,300,150);
-glow.addColorStop(0,'rgba(255,240,190,0.95)');
-glow.addColorStop(0.15,'rgba(255,190,100,0.5)');
-glow.addColorStop(0.5,'rgba(150,90,255,0.15)');
+const glow=ctx.createRadialGradient(600,600,0,600,600,260);
+glow.addColorStop(0,'rgba(255,250,225,1)');
+glow.addColorStop(0.06,'rgba(255,220,150,0.95)');
+glow.addColorStop(0.2,'rgba(255,170,90,0.35)');
+glow.addColorStop(0.5,'rgba(130,90,220,0.12)');
 glow.addColorStop(1,'transparent');
 
 ctx.fillStyle=glow;
-ctx.fillRect(0,0,600,600);
+ctx.fillRect(0,0,1200,1200);
 
-for(let i=0;i<4500;i++){
-const r=Math.random()*260;
+const colors=[
+'#ffffff',
+'#fff0ce',
+'#a9c6ff',
+'#a79be8',
+'#d6b6e9'
+];
+
+for(let i=0;i<24000;i++){
+const r=Math.pow(Math.random(),1.35)*550;
 const arm=i%4;
-const angle=arm*Math.PI/2+r*0.035+(Math.random()-0.5)*0.8;
-const x=300+Math.cos(angle)*r;
-const y=300+Math.sin(angle)*r*0.65;
+const spread=(Math.random()+Math.random()+Math.random()-1.5)*0.9;
+const angle=arm*Math.PI/2+r*0.009+spread;
+const x=600+Math.cos(angle)*r;
+const y=600+Math.sin(angle)*r*0.65;
 
-ctx.fillStyle=[
-'#fff4d6',
-'#c5aaff',
-'#7799ff',
-'#e9a6df'
-][Math.floor(Math.random()*4)];
+ctx.globalAlpha=0.08+Math.random()*0.65;
+ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
 
-ctx.globalAlpha=0.15+Math.random()*0.65;
 ctx.beginPath();
-ctx.arc(x,y,0.3+Math.random()*1.1,0,Math.PI*2);
+ctx.arc(x,y,0.25+Math.random()*0.9,0,Math.PI*2);
 ctx.fill();
 }
+
+ctx.globalAlpha=1;
+
+const core=ctx.createRadialGradient(600,600,0,600,600,55);
+core.addColorStop(0,'rgba(255,255,245,1)');
+core.addColorStop(0.2,'rgba(255,235,180,0.85)');
+core.addColorStop(1,'transparent');
+
+ctx.fillStyle=core;
+ctx.fillRect(545,545,110,110);
 
 requestAnimationFrame(()=>{
 galaxy.style.opacity='1';
@@ -413,7 +430,7 @@ galaxy.animate([
 {transform:'translate(-50%,-50%) rotate(0deg)'},
 {transform:'translate(-50%,-50%) rotate(360deg)'}
 ],{
-duration:120000,
+duration:180000,
 iterations:Infinity
 });
 }
