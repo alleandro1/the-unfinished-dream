@@ -339,16 +339,8 @@ scene.style.backgroundImage='radial-gradient(ellipse at 30% 35%, #482568, transp
 scene.style.backgroundSize='100% 100%';
 sky.style.display='block';
 setTimeout(()=>{
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-scene.animate([
-{transform:'scale(1)'},
-{transform:'scale(3.8)'}
-],{
-duration:8000,
-fill:'forwards',
-easing:'ease-in-out'
-});
-}
+scene.style.transition='transform 8s ease-in-out';
+scene.style.transform='scale(3.8)';
 },5000);
 }
 }).observe(scene,{attributes:true,attributeFilter:['class']});
