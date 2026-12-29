@@ -338,7 +338,22 @@ if(scene.classList.contains('open')){
 scene.style.backgroundImage='radial-gradient(ellipse at 30% 35%, #482568, transparent 45%),radial-gradient(ellipse at 75% 65%, #192d60, transparent 45%)';
 scene.style.backgroundSize='100% 100%';
 sky.style.display='block';
-}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+setTimeout(()=>{
+sky.querySelectorAll('span').forEach(star=>{
+const x=parseFloat(star.style.left)-50;
+const y=parseFloat(star.style.top)-50;
+star.animate([
+{transform:'translate(0,0) scale(1)'},
+{transform:`translate(${x*0.8}vw,${y*0.8}vh) scale(2.5)`}
+],{
+duration:6000+Math.random()*6000,
+iterations:Infinity,
+easing:'ease-in'
+});
+});
+},5000);
+}}
 }).observe(scene,{attributes:true,attributeFilter:['class']});
 })();</script>
 </body>
