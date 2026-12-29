@@ -321,7 +321,7 @@ radial-gradient(ellipse at 50% 75%, #16b8ba33, transparent 35%),
 radial-gradient(ellipse at 65% 20%, #b34e9533, transparent 30%);
 filter:blur(18px);
 `;
-sky.prepend(nebula);
+sky.prepend(nebula); nebula.style.opacity='0.12';
 
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 nebula.animate([
