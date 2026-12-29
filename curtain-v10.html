@@ -478,7 +478,33 @@ chapter.animate([
 ],{
 duration:10000,
 fill:'forwards'
+});setTimeout(()=>{
+galaxy.style.transition='opacity 6s ease-in-out';
+galaxy.style.opacity='0';
+},14000);
+
+setTimeout(()=>{
+const chapter3=document.createElement('div');
+chapter3.style.cssText=chapter.style.cssText;
+chapter3.innerHTML=`
+<div style="font-size:10px;letter-spacing:4px;">
+CHAPTER III
+</div>
+<div style="font-size:16px;letter-spacing:2px;margin-top:12px;">
+THE HIDDEN CONSTELLATION
+</div>
+`;
+document.body.appendChild(chapter3);
+chapter3.animate([
+{opacity:0},
+{opacity:1,offset:0.25},
+{opacity:1,offset:0.75},
+{opacity:0}
+],{
+duration:10000,
+fill:'forwards'
 });
+},21000);
 },15000);
 }
 }).observe(scene,{attributes:true,attributeFilter:['class']});
