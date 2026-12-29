@@ -279,9 +279,9 @@ const sky=document.createElement('div');
 sky.style.cssText='position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none;';
 scene.prepend(sky);
 
-for(let i=0;i<350;i++){
+for(let i=0;i<650;i++){
 const star=document.createElement('span');
-const size=0.5+Math.random()*1.8;
+const size=0.2+Math.random()*0.65;
 star.style.cssText=`
 position:absolute;
 left:${Math.random()*100}%;
