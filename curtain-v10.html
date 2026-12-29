@@ -515,7 +515,51 @@ pointer-events:none;
 overflow:hidden;
 `;
 document.documentElement.appendChild(layer);
+layer.style.pointerEvents='auto';
+layer.style.touchAction='none';
 
+let lastMagic=0;
+
+layer.addEventListener('pointermove',e=>{
+if(e.pointerType==='touch' && !e.isPrimary)return;
+if(e.pointerType==='mouse' && e.buttons===0)return;
+
+const now=performance.now();
+if(now-lastMagic<25)return;
+lastMagic=now;
+
+const rect=layer.getBoundingClientRect();
+
+for(let m=0;m<3;m++){
+const dust=document.createElement('div');
+const size=1+Math.random()*3;
+const dx=(Math.random()-0.5)*40;
+const dy=(Math.random()-0.5)*40;
+
+dust.style.cssText=`
+position:absolute;
+left:${e.clientX-rect.left}px;
+top:${e.clientY-rect.top}px;
+width:${size}px;
+height:${size}px;
+border-radius:50%;
+background:#ffe8a3;
+box-shadow:0 0 6px gold,0 0 12px #c9a45c;
+pointer-events:none;
+`;
+
+layer.appendChild(dust);
+
+dust.animate([
+{transform:'translate(-50%,-50%) scale(1)',opacity:1},
+{transform:`translate(${dx}px,${dy}px) scale(0)`,opacity:0}
+],{
+duration:1000+Math.random()*800,
+easing:'ease-out',
+fill:'forwards'
+}).onfinish=()=>dust.remove();
+}
+});
 const positions=[
 [18,23],[49,18],[80,27],
 [32,36],[65,40],[15,49],
