@@ -309,7 +309,31 @@ easing:'ease-in-out'
 }
 }
 
-new MutationObserver(()=>{
+const nebula=document.createElement('div');
+nebula.style.cssText=`
+position:absolute;
+inset:-15%;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 30% 35%, #963dc555, transparent 40%),
+radial-gradient(ellipse at 70% 60%, #236ac955, transparent 45%),
+radial-gradient(ellipse at 50% 75%, #16b8ba33, transparent 35%),
+radial-gradient(ellipse at 65% 20%, #b34e9533, transparent 30%);
+filter:blur(18px);
+`;
+sky.prepend(nebula);
+
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+nebula.animate([
+{transform:'scale(1) rotate(0deg)'},
+{transform:'scale(1.15) rotate(8deg)'},
+{transform:'scale(1) rotate(0deg)'}
+],{
+duration:24000,
+iterations:Infinity,
+easing:'ease-in-out'
+});
+}new MutationObserver(()=>{
 if(scene.classList.contains('open')){
 scene.style.backgroundImage='radial-gradient(ellipse at 30% 35%, #482568, transparent 45%),radial-gradient(ellipse at 75% 65%, #192d60, transparent 45%)';
 scene.style.backgroundSize='100% 100%';
