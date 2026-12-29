@@ -547,7 +547,43 @@ cursor:pointer;
 opacity:0;
 `;
 layer.appendChild(star);
-star.addEventListener('click',()=>{
+star.addEventListener('click',()=>{try{
+const AudioClass=window.AudioContext||window.webkitAudioContext;
+if(AudioClass){
+const audio=window.starAudio||(window.starAudio=new AudioClass());
+audio.resume().then(()=>{
+const notes=[
+261.63,293.66,329.63,
+392.00,440.00,523.25,
+587.33,659.25,783.99,
+880.00,1046.50
+];
+
+const t=audio.currentTime;
+
+[1,2,3].forEach((harmonic,h)=>{
+const osc=audio.createOscillator();
+const gain=audio.createGain();
+
+osc.type='sine';
+osc.frequency.value=notes[i]*harmonic;
+
+gain.gain.setValueAtTime(0.0001,t);
+gain.gain.exponentialRampToValueAtTime(
+0.12/(harmonic*harmonic),t+0.015
+);
+gain.gain.exponentialRampToValueAtTime(
+0.0001,t+1.8/(h+1)
+);
+
+osc.connect(gain);
+gain.connect(audio.destination);
+osc.start(t);
+osc.stop(t+2);
+});
+}).catch(()=>{});
+}
+}catch(e){}
 if(navigator.vibrate){
 navigator.vibrate(100);
 }for(let p=0;p<24;p++){
