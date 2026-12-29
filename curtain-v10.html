@@ -693,6 +693,14 @@ star.animate([
 ],{
 duration:1000,
 easing:'ease-in-out'
+});star.animate([
+{left:`${x}%`,top:`${y}%`,offset:0},
+{left:'50%',top:'50%',offset:0.25},
+{left:'50%',top:'50%',offset:0.75},
+{left:`${x}%`,top:`${y}%`,offset:1}
+],{
+duration:5000,
+easing:'ease-in-out'
 });
 });
 star.animate([
