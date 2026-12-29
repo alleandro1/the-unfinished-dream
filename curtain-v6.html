@@ -273,6 +273,36 @@ document.getElementById('begin').addEventListener('click',unlock);
 document.getElementById('secret').addEventListener('keydown',e=>{
 if(e.key==='Enter')unlock();
 });
-</script>
+(()=>{
+const scene=document.getElementById('stage');
+const sky=document.createElement('div');
+sky.style.cssText='position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none;';
+scene.prepend(sky);
+
+for(let i=0;i<350;i++){
+const star=document.createElement('span');
+const size=0.5+Math.random()*1.8;
+star.style.cssText=`
+position:absolute;
+left:${Math.random()*100}%;
+top:${Math.random()*100}%;
+width:${size}px;
+height:${size}px;
+border-radius:50%;
+background:white;
+opacity:${0.2+Math.random()*0.8};
+box-shadow:0 0 ${size*2}px #b9caff;
+`;
+sky.appendChild(star);
+}
+
+new MutationObserver(()=>{
+if(scene.classList.contains('open')){
+scene.style.backgroundImage='radial-gradient(ellipse at 30% 35%, #482568, transparent 45%),radial-gradient(ellipse at 75% 65%, #192d60, transparent 45%)';
+scene.style.backgroundSize='100% 100%';
+sky.style.display='block';
+}
+}).observe(scene,{attributes:true,attributeFilter:['class']});
+})();</script>
 </body>
 </html>
