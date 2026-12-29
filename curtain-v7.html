@@ -341,7 +341,22 @@ sky.style.display='block';
 setTimeout(()=>{
 scene.style.transition='transform 8s ease-in-out';
 scene.style.transform='scale(3.8)';
-},5000);
+},5000);setTimeout(()=>{
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+Array.from(sky.children).filter(star=>star!==nebula).forEach(star=>{
+const x=parseFloat(star.style.left)-50;
+const y=parseFloat(star.style.top)-50;
+star.animate([
+{transform:'translate(0,0) scale(1)'},
+{transform:`translate(${x*0.4}vw,${y*0.4}vh) scale(1.3)`}
+],{
+duration:8000+Math.random()*6000,
+iterations:Infinity,
+direction:'alternate',
+easing:'ease-in-out'
+});
+});
+},13000);
 }
 }).observe(scene,{attributes:true,attributeFilter:['class']});
 })();</script>
