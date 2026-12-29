@@ -396,14 +396,14 @@ const colors=[
 ];
 
 for(let i=0;i<24000;i++){
-const spread=(Math.random()+Math.random()+Math.random()-1.5)*0.35;
+const r=Math.pow(Math.random(),1.35)*550;
 const arm=i%4;
-const spread=(Math.random()+Math.random()+Math.random()-1.5)*0.9;
+const spread=(Math.random()+Math.random()+Math.random()-1.5)*0.35;
 const angle=arm*Math.PI/2+r*0.009+spread;
 const x=600+Math.cos(angle)*r;
-ctx.globalAlpha=0.15+Math.random()*0.8;
+const y=600+Math.sin(angle)*r*0.65;
 
-ctx.globalAlpha=0.08+Math.random()*0.65;
+ctx.globalAlpha=0.15+Math.random()*0.8;
 ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
 
 ctx.beginPath();
