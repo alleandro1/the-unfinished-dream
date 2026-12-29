@@ -447,7 +447,38 @@ galaxy.animate([
 duration:180000,
 iterations:Infinity
 });
-}
+}const chapter=document.createElement('div');
+chapter.innerHTML=`
+<div style="font-size:12px;letter-spacing:5px;">
+CHAPTER II
+</div>
+<div style="font-size:25px;letter-spacing:3px;margin-top:12px;">
+BEYOND REALITY
+</div>
+`;
+chapter.style.cssText=`
+position:fixed;
+top:18%;
+left:0;
+width:100%;
+text-align:center;
+color:#e8ce91;
+font-family:Georgia,serif;
+text-shadow:0 0 15px #c9a45c;
+pointer-events:none;
+z-index:9999;
+opacity:0;
+`;
+document.body.appendChild(chapter);
+chapter.animate([
+{opacity:0},
+{opacity:1,offset:0.25},
+{opacity:1,offset:0.75},
+{opacity:0}
+],{
+duration:10000,
+fill:'forwards'
+});
 },15000);
 }
 }).observe(scene,{attributes:true,attributeFilter:['class']});
