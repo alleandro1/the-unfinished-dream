@@ -298,10 +298,10 @@ if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 const brightness=parseFloat(star.style.opacity);
 star.animate([
 {opacity:brightness},
-{opacity:brightness*0.25},
+{opacity:brightness*0.05},
 {opacity:brightness}
 ],{
-duration:2500+Math.random()*5000,
+duration:1200+Math.random()*3000,
 delay:Math.random()*4000,
 iterations:Infinity,
 easing:'ease-in-out'
