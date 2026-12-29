@@ -356,7 +356,68 @@ direction:'alternate',
 easing:'ease-in-out'
 });
 });
-},13000);
+},13000);setTimeout(()=>{
+const galaxy=document.createElement('canvas');
+galaxy.width=600;
+galaxy.height=600;
+galaxy.style.cssText=`
+position:absolute;
+left:50%;
+top:50%;
+width:65%;
+height:auto;
+transform:translate(-50%,-50%);
+pointer-events:none;
+opacity:0;
+transition:opacity 5s ease;
+`;
+sky.appendChild(galaxy);
+
+const ctx=galaxy.getContext('2d');
+
+const glow=ctx.createRadialGradient(300,300,0,300,300,150);
+glow.addColorStop(0,'rgba(255,240,190,0.95)');
+glow.addColorStop(0.15,'rgba(255,190,100,0.5)');
+glow.addColorStop(0.5,'rgba(150,90,255,0.15)');
+glow.addColorStop(1,'transparent');
+
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,600,600);
+
+for(let i=0;i<4500;i++){
+const r=Math.random()*260;
+const arm=i%4;
+const angle=arm*Math.PI/2+r*0.035+(Math.random()-0.5)*0.8;
+const x=300+Math.cos(angle)*r;
+const y=300+Math.sin(angle)*r*0.65;
+
+ctx.fillStyle=[
+'#fff4d6',
+'#c5aaff',
+'#7799ff',
+'#e9a6df'
+][Math.floor(Math.random()*4)];
+
+ctx.globalAlpha=0.15+Math.random()*0.65;
+ctx.beginPath();
+ctx.arc(x,y,0.3+Math.random()*1.1,0,Math.PI*2);
+ctx.fill();
+}
+
+requestAnimationFrame(()=>{
+galaxy.style.opacity='1';
+});
+
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+galaxy.animate([
+{transform:'translate(-50%,-50%) rotate(0deg)'},
+{transform:'translate(-50%,-50%) rotate(360deg)'}
+],{
+duration:120000,
+iterations:Infinity
+});
+}
+},15000);
 }
 }).observe(scene,{attributes:true,attributeFilter:['class']});
 })();</script>
