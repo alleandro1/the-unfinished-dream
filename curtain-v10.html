@@ -504,6 +504,18 @@ chapter3.animate([
 duration:10000,
 fill:'forwards'
 });setTimeout(()=>{
+const layer=document.createElement('div');
+layer.style.cssText=`
+position:fixed;
+inset:0;
+width:100vw;
+height:100dvh;
+z-index:10000;
+pointer-events:none;
+overflow:hidden;
+`;
+document.documentElement.appendChild(layer);
+
 const positions=[
 [18,23],[49,18],[80,27],
 [32,36],[65,40],[15,49],
@@ -516,23 +528,25 @@ const star=document.createElement('button');
 star.textContent='✦';
 star.setAttribute('aria-label','Secret star '+(i+1));
 star.style.cssText=`
-position:fixed;
+all:unset;
+position:absolute;
 left:${x}%;
 top:${y}%;
 transform:translate(-50%,-50%);
 width:44px;
 height:44px;
-padding:0;
+display:grid;
+place-items:center;
 background:transparent;
-border:0;
+box-shadow:none;
 color:#ffe4a0;
-font-size:26px;
+font-size:22px;
 text-shadow:0 0 8px gold,0 0 18px #c9a45c;
-z-index:10000;
-opacity:1;display:block!important;visibility:visible!important;
+pointer-events:auto;
 cursor:pointer;
+opacity:0;
 `;
-document.body.appendChild(star);
+layer.appendChild(star);
 
 star.animate([
 {opacity:0},
@@ -544,9 +558,9 @@ fill:'forwards'
 });
 
 star.animate([
-{transform:'translate(-50%,-50%) scale(0.85)'},
+{transform:'translate(-50%,-50%) scale(0.9)'},
 {transform:'translate(-50%,-50%) scale(1.15)'},
-{transform:'translate(-50%,-50%) scale(0.85)'}
+{transform:'translate(-50%,-50%) scale(0.9)'}
 ],{
 duration:2600+i*130,
 iterations:Infinity,
