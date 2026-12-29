@@ -565,7 +565,7 @@ star.animate([
 {opacity:1}
 ],{
 duration:1800,
-delay:i*350,
+delay:i*700,
 fill:'forwards'
 });
 
@@ -578,6 +578,36 @@ duration:2600+i*130,
 iterations:Infinity,
 easing:'ease-in-out'
 });
+});const hint=document.createElement('div');
+hint.innerHTML=`
+Every star holds a secret…<br>
+<span style="font-size:12px;font-style:italic;">
+Touch the stars to discover the story.
+</span>
+`;
+hint.style.cssText=`
+position:absolute;
+bottom:5%;
+left:0;
+width:100%;
+text-align:center;
+color:#e8ce91;
+font-family:Georgia,serif;
+font-size:15px;
+line-height:1.9;
+letter-spacing:0.8px;
+text-shadow:0 0 12px #c9a45c;
+pointer-events:none;
+opacity:0;
+`;
+layer.appendChild(hint);
+hint.animate([
+{opacity:0},
+{opacity:1}
+],{
+duration:3000,
+delay:9000,
+fill:'forwards'
 });
 },10000);
 },21000);
