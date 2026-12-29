@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfinished Dream</title>
+<style>
+*{box-sizing:border-box}
+html,body{
+margin:0;
+width:100%;
+height:100%;
+background:#030108;
+color:#f5d58c;
+font-family:Georgia,serif;
+}
+.stage{
+position:relative;
+width:100%;
+height:100vh;
+height:100dvh;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 30% 35%, #482568 0%, transparent 45%),
+radial-gradient(ellipse at 75% 65%, #192d60 0%, transparent 45%),
+radial-gradient(ellipse at 50% 85%, #301a48 0%, transparent 50%),
+#030108;
+}
+.stage::before,
+.stage::after{
+content:'';
+position:absolute;
+inset:0;
+background:url('royal-curtain.png') center / 100% 100% no-repeat;
+z-index:1;
+pointer-events:none;
+}
+.stage::before{
+clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 0,37% 10%,10% 47%,21% 91%,79% 91%,90% 47%,63% 10%,37% 10%);
+}
+.stage::after{
+clip-path:polygon(37% 10%,63% 10%,90% 47%,79% 91%,21% 91%,10% 47%,37% 10%,50% 10%,50% 47%,50% 91%,50% 91%,50% 47%,50% 10%);
+transition:clip-path 5s ease-in-out;
+}
+.stage.open::after{
+clip-path:polygon(37% 10%,63% 10%,90% 47%,79% 91%,21% 91%,10% 47%,37% 10%,37% 10%,10% 47%,21% 91%,79% 91%,90% 47%,63% 10%);
+}
+.content{
+position:absolute;
+inset:3% 11%;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:space-evenly;
+text-align:center;
+z-index:2;
+transition:opacity 2s ease-in-out; 
+}
+.stage.open .content{
+opacity:0;
+pointer-events:none;
+}  
+.monogram{
+width:48%;
+height:23%;
+object-fit:contain;
+filter:drop-shadow(0 0 10px #e9ac4166);
+}
+h1{
+font-size:min(5.2vw,2.9dvh);
+margin:0;
+}
+.subtitle{
+font-size:min(3.8vw,2.2dvh);
+letter-spacing:.25em;
+}
+.premiere{
+font-size:min(4.7vw,2.6dvh);
+font-style:italic;
+}
+.divider{
+color:#ffd98a;
+font-size:2.8dvh;
+}
+.quote{
+font-size:min(4.5vw,2.5dvh);
+font-style:italic;
+line-height:1.4;
+margin:0;
+}
+.key{
+width:27%;
+height:13%;
+object-fit:contain;
+scale:1.7;
+filter:drop-shadow(0 0 8px #ffc75c88);
+animation:float 4s ease-in-out infinite;
+}
+.label{
+font-size:min(3.5vw,2dvh);
+letter-spacing:.25em;
+}
+input,button{
+width:100%;
+height:7dvh;
+min-height:32px;
+border:1px solid #e8c16d;
+border-radius:12px;
+font-family:Georgia,serif;
+font-size:min(4.3vw,2.4dvh);
+text-align:center;
+color:#ffe2a1;
+background:#150b08df;
+}
+button{
+background:linear-gradient(#39200d,#100805,#39200d);
+box-shadow:0 0 15px #e8b34c55;
+cursor:pointer;
+letter-spacing:.07em;
+}
+.footer{
+transform:translateY(18px);
+text-shadow:0 0 4px #000,0 2px 6px #000;
+font-size:min(4.6vw,2.6dvh);
+font-style:italic;
+}
+.number{
+transform:translateY(12px);
+text-shadow:0 2px 5px #000;
+font-size:min(3.5vw,2dvh);
+}
+#message{
+font-size:min(3.4vw,1.8dvh);
+min-height:2dvh;
+}
+.spark{
+position:absolute;
+width:3px;
+height:3px;
+background:#ffe4a0;
+border-radius:50%;
+box-shadow:0 0 6px gold;
+pointer-events:none;
+animation:rise linear infinite;
+}.stage.open .spark{
+ width:0.4px; 
+  height:0.4px;
+  box-shadow:0 0 1.5px gold;
+  }
+@keyframes rise{
+from{transform:translateY(0);opacity:0}
+30%{opacity:.8}
+to{transform:translateY(-110vh);opacity:0}
+}
+@keyframes float{
+0%,100%{transform:translateY(0)}
+50%{transform:translateY(-5px)}
+}
+@media(prefers-reduced-motion:reduce){
+.key,.spark{animation:none}
+}
+.stage.open{
+background-image:
+radial-gradient(circle at 13px 19px, #ffffffaa 0.5px, transparent 1px),
+radial-gradient(circle at 43px 61px, #b9caff 0.8px, transparent 1.5px),
+radial-gradient(circle at 83px 37px, white 1.2px, transparent 2px),
+radial-gradient(circle at 29px 51px, #e8d5ff 0.6px, transparent 1.2px),
+radial-gradient(ellipse at 30% 35%, #482568, transparent 45%),
+radial-gradient(ellipse at 75% 65%, #192d60, transparent 45%);
+background-size:
+37px 53px,
+71px 89px,
+113px 137px,
+47px 67px,
+100% 100%,
+100% 100%;
+  }</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="content">
+<img class="monogram" src="royal-monogram.png" alt="RM">
+<h1>THE UNFINISHED DREAM</h1>
+<div class="subtitle">BEYOND REALITY</div>
+<div class="premiere">An Exclusive Private Premiere</div>
+<div class="divider">────── ✧ ──────</div>
+<p class="quote">
+Somewhere between dreams and imagination,
+the secret key lies hidden within the story...
+</p>
+<img class="key" src="royal-key.png" alt="Secret key">
+<div class="label">THE SECRET KEY</div>
+<input id="secret" type="text" placeholder="Enter your secret key..." autocomplete="off" aria-label="Secret key">
+<button id="begin">LET THE STORY BEGIN ▶</button>
+<div id="message" aria-live="polite"></div>
+<div class="footer">Exclusively for Rada</div>
+<div class="number">— No. 01/01 —</div>
+</div>
+</div>
+<script>
+const stage=document.getElementById('stage');
+for(let i=0;i<35;i++){
+const s=document.createElement('span');
+s.className='spark';
+s.style.left=Math.random()*100+'%';
+s.style.top='105%';
+s.style.animationDuration=(6+Math.random()*10)+'s';
+s.style.animationDelay=(-Math.random()*16)+'s';
+stage.appendChild(s);
+}
+function unlock(){
+const value=document.getElementById('secret').value.toUpperCase().replace(/\s+/g,'');
+document.getElementById('message').textContent=
+value==='IFELLFORYOU'
+?'The secret has been discovered...'
+:'The secret is still waiting to be discovered...';
+if(value==='IFELLFORYOU'){
+try {
+const audio=new (window.AudioContext||window.webkitAudioContext)();
+audio.resume().then(()=>{
+const start=audio.currentTime+4.4;
+[1800,2700,880,1320,1760].forEach((freq,i)=>{
+const tone=audio.createOscillator();
+const gain=audio.createGain();
+const t=start+(i<2?0:0.15+(i-2)*0.18);
+tone.type=i<2?'triangle':'sine';
+tone.frequency.value=freq;
+gain.gain.setValueAtTime(0.001,t);
+gain.gain.exponentialRampToValueAtTime(0.07,t+0.01);
+gain.gain.exponentialRampToValueAtTime(0.001,t+(i<2?0.08:0.8));
+tone.connect(gain);
+gain.connect(audio.destination);
+tone.start(t);
+tone.stop(t+1);
+});
+}).catch(()=>{});
+}catch(e){}
+const key=document.querySelector('.key');
+key.style.animation='none';
+key.animate([
+{transform:'translateY(0) rotate(0deg)'},
+{transform:'translateY(-8px) rotate(-12deg)'},
+{transform:'translateY(-10px) rotate(15deg)'},
+{transform:'translateY(0) rotate(0deg)'}
+],{
+duration:4000,
+easing:'ease-in-out',
+fill:'forwards'
+}).finished.then(()=>{
+key.animate([
+{opacity:1},
+{opacity:0}
+],{duration:400}).finished.then(()=>{
+key.src='royal-key-open.png';
+key.animate([
+{opacity:0,filter:'drop-shadow(0 0 5px gold)'},
+{opacity:1,filter:'drop-shadow(0 0 25px gold)'}
+],{duration:1000,fill:'forwards'}).finished.then(()=>{
+key.animate([
+{filter:'drop-shadow(0 0 15px gold)'},
+{filter:'drop-shadow(0 0 40px gold)'},
+{filter:'drop-shadow(0 0 15px gold)'}
+],{
+duration:2000,
+iterations:Infinity,
+easing:'ease-in-out'
+});
+setTimeout(()=>{
+document.querySelector('.stage').classList.add('open');
+},3000);  
+});
+});
+});
+  }
+}
+document.getElementById('begin').addEventListener('click',unlock);
+document.getElementById('secret').addEventListener('keydown',e=>{
+if(e.key==='Enter')unlock();
+});
+(()=>{
+const scene=document.getElementById('stage');
+const sky=document.createElement('div');
+sky.style.cssText='position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none;';
+scene.prepend(sky);
+
+for(let i=0;i<650;i++){
+const star=document.createElement('span');
+const size=0.2+Math.random()*0.65;
+star.style.cssText=`
+position:absolute;
+left:${Math.random()*100}%;
+top:${Math.random()*100}%;
+width:${size}px;
+height:${size}px;
+border-radius:50%;
+background:white;
+opacity:${0.2+Math.random()*0.8};
+box-shadow:0 0 ${size*2}px #b9caff;
+`;
+sky.appendChild(star);
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+const brightness=parseFloat(star.style.opacity);
+star.animate([
+{opacity:brightness},
+{opacity:brightness*0.05},
+{opacity:brightness}
+],{
+duration:1200+Math.random()*3000,
+delay:Math.random()*4000,
+iterations:Infinity,
+easing:'ease-in-out'
+});
+}
+}
+
+const nebula=document.createElement('div');
+nebula.style.cssText=`
+position:absolute;
+inset:-15%;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 30% 35%, #963dc555, transparent 40%),
+radial-gradient(ellipse at 70% 60%, #236ac955, transparent 45%),
+radial-gradient(ellipse at 50% 75%, #16b8ba33, transparent 35%),
+radial-gradient(ellipse at 65% 20%, #b34e9533, transparent 30%);
+filter:blur(18px);
+`;
+sky.prepend(nebula); nebula.style.opacity='0.12';
+
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+nebula.animate([
+{transform:'scale(1) rotate(0deg)'},
+{transform:'scale(1.15) rotate(8deg)'},
+{transform:'scale(1) rotate(0deg)'}
+],{
+duration:24000,
+iterations:Infinity,
+easing:'ease-in-out'
+});
+}new MutationObserver(()=>{
+if(scene.classList.contains('open')){
+scene.style.backgroundImage='radial-gradient(ellipse at center, #100b24 0%, #050711 55%, #010208 100%)';
+scene.style.backgroundSize='100% 100%';
+sky.style.display='block';
+setTimeout(()=>{
+scene.style.transition='transform 8s ease-in-out';
+scene.style.transform='scale(3.8)';
+},5000);setTimeout(()=>{
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+Array.from(sky.children).filter(star=>star!==nebula).forEach(star=>{
+const x=parseFloat(star.style.left)-50;
+const y=parseFloat(star.style.top)-50;
+star.animate([
+{transform:'translate(0,0) scale(1)'},
+{transform:`translate(${x*0.4}vw,${y*0.4}vh) scale(1.3)`}
+],{
+duration:8000+Math.random()*6000,
+iterations:Infinity,
+direction:'alternate',
+easing:'ease-in-out'
+});
+});
+},13000);setTimeout(()=>{
+const galaxy=document.createElement('canvas');
+galaxy.width=1200;
+galaxy.height=1200;
+galaxy.style.cssText=`
+position:absolute;
+left:50%;
+top:50%;
+width:30%;
+height:auto;
+transform:translate(-50%,-50%);
+pointer-events:none;
+opacity:0;
+transition:opacity 6s ease;
+`;
+
+sky.appendChild(galaxy);
+sky.style.background='radial-gradient(ellipse at 50% 50%, #100b24 0%, #050711 55%, #010208 100%)';
+const ctx=galaxy.getContext('2d');
+
+const glow=ctx.createRadialGradient(600,600,0,600,600,260);
+glow.addColorStop(0,'rgba(255,250,225,1)');
+glow.addColorStop(0.06,'rgba(255,220,150,0.95)');
+glow.addColorStop(0.2,'rgba(255,170,90,0.35)');
+glow.addColorStop(0.5,'rgba(130,90,220,0.12)');
+glow.addColorStop(1,'transparent');
+
+ctx.fillStyle=glow;
+ctx.fillRect(0,0,1200,1200);
+for(let n=0;n<24;n++){
+const a=n*Math.PI/12;
+const r=180+Math.random()*250;
+const nx=600+Math.cos(a)*r;
+const ny=600+Math.sin(a)*r*0.65;
+const mist=ctx.createRadialGradient(nx,ny,0,nx,ny,140);
+mist.addColorStop(0,'rgba(125,90,220,0.14)');
+mist.addColorStop(0.5,'rgba(65,110,210,0.07)');
+mist.addColorStop(1,'transparent');
+ctx.fillStyle=mist;
+ctx.fillRect(nx-140,ny-140,280,280);
+}
+const colors=[
+'#ffffff',
+'#fff0ce',
+'#a9c6ff',
+'#a79be8',
+'#d6b6e9'
+];
+
+for(let i=0;i<24000;i++){
+const r=Math.pow(Math.random(),1.35)*550;
+const arm=i%4;
+const spread=(Math.random()+Math.random()+Math.random()-1.5)*0.35;
+const angle=arm*Math.PI/2+r*0.009+spread;
+const x=600+Math.cos(angle)*r;
+const y=600+Math.sin(angle)*r*0.65;
+
+ctx.globalAlpha=0.15+Math.random()*0.8;
+ctx.fillStyle=colors[Math.floor(Math.random()*colors.length)];
+
+ctx.beginPath();
+ctx.arc(x,y,0.35+Math.random()*1.3,0,Math.PI*2);
+ctx.fill();
+}
+
+ctx.globalAlpha=1;
+
+const core=ctx.createRadialGradient(600,600,0,600,600,55);
+core.addColorStop(0,'rgba(255,255,245,1)');
+core.addColorStop(0.2,'rgba(255,235,180,0.85)');
+core.addColorStop(1,'transparent');
+
+ctx.fillStyle=core;
+ctx.fillRect(545,545,110,110);
+
+requestAnimationFrame(()=>{
+galaxy.style.opacity='1';
+});
+
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+galaxy.animate([
+{transform:'translate(-50%,-50%) rotate(0deg)'},
+{transform:'translate(-50%,-50%) rotate(360deg)'}
+],{
+duration:180000,
+iterations:Infinity
+});
+}const chapter=document.createElement('div');
+chapter.innerHTML=`
+<div style="font-size:10px;letter-spacing:4px;">
+CHAPTER II
+</div>
+<div style="font-size:18px;letter-spacing:3px;margin-top:12px;">
+BEYOND REALITY
+</div>
+`;
+chapter.style.cssText=`
+position:fixed;
+top:15vh;
+left:0;
+width:100vw;
+text-align:center;
+color:#e8ce91;
+font-family:Georgia,serif;
+text-shadow:0 0 15px #c9a45c;
+pointer-events:none;
+z-index:9999;
+opacity:0;
+`;
+document.body.appendChild(chapter);
+chapter.animate([
+{opacity:0},
+{opacity:1,offset:0.25},
+{opacity:1,offset:0.75},
+{opacity:0}
+],{
+duration:10000,
+fill:'forwards'
+});
+},15000);
+}
+}).observe(scene,{attributes:true,attributeFilter:['class']});
+})();</script>
+</body>
+</html>
