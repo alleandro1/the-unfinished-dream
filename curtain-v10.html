@@ -563,6 +563,8 @@ fill:'forwards'
 const secretLetters='IFELLFORYOU'.split('');
 const discoveredStars=new Set();
 let secretPlaying=false;
+ const constellationStars=[];
+let finaleStarted=false;
  const secretMessages=[
 {
 title:"THE BEGINNING",
@@ -626,7 +628,38 @@ const positions=[
 [83,53],[42,57],[23,68],
 [70,70],[48,79]
 ];
+function startConstellationFinale(){
+  const targets=[9,23,30,37,44,56,63,70,82,89,96];
+  constellationStars.forEach((s,j)=>{
+    s.getAnimations().forEach(a=>a.cancel());
+    s.style.opacity='1';
+    s.style.pointerEvents='none';
+    s.style.transform='translate(-50%,-50%)';
+    s.style.zIndex='150';
+    s.animate([
+      {filter:'brightness(1)'},
+      {filter:'brightness(3)'},
+      {filter:'brightness(1)'},
+      {filter:'brightness(3)'},
+      {filter:'brightness(1)'}
+    ],{duration:2000});
 
+    setTimeout(()=>{
+      s.style.transition='left 2.5s ease-in-out, top 2.5s ease-in-out, font-size 1s ease';
+      s.style.left=(50+(targets[j]-52.5)*0.88)+'%';
+      s.style.top='50%';
+      s.style.fontSize='clamp(18px,5.5vw,36px)';
+      s.style.fontFamily='Georgia,serif';
+      s.style.width='auto';
+      s.style.color='#FFE4A0';
+      s.style.textShadow='0 0 12px gold,0 0 30px #FFD700';
+
+      setTimeout(()=>{
+        s.textContent=secretLetters[j];
+      },1800);
+    },2000);
+  });
+}
 positions.forEach(([x,y],i)=>{
 const star=document.createElement('button');
 star.textContent='✦';
@@ -651,6 +684,7 @@ cursor:pointer;
 opacity:0;
 `;
 layer.appendChild(star);
+constellationStars[i]=star;
 star.addEventListener('click',()=>{
  if(secretPlaying || discoveredStars.has(i)) return;
 secretPlaying=true;
@@ -658,7 +692,6 @@ secretPlaying=true;
 const message=secretMessages[i];
 
 const secret=document.createElement('div');
-
 secret.innerHTML=`
 <div style="font-size:12px;letter-spacing:4px;margin-bottom:18px;">
 ${String(i+1).padStart(2,'0')} – ${message.title}
@@ -701,7 +734,10 @@ discoveredStars.add(i);
 star.style.color='#FFD700';
 star.style.textShadow='0 0 10px #FFD700, 0 0 25px #FFD700, 0 0 40px #FFA500';
 secretPlaying=false;
-};
+if(discoveredStars.size===11 && !finaleStarted){
+  finaleStarted=true;
+  setTimeout(startConstellationFinale,3000);
+}};
 try{
 const AudioClass=window.AudioContext||window.webkitAudioContext;
 if(AudioClass){
