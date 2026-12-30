@@ -698,7 +698,8 @@ fill:'forwards'
 }).onfinish=()=>{
 secret.remove();
 discoveredStars.add(i);
-star.textContent=message.letter;
+star.style.color='#FFD700';
+star.style.textShadow='0 0 10px #FFD700, 0 0 25px #FFD700, 0 0 40px #FFA500';
 secretPlaying=false;
 };
 try{
