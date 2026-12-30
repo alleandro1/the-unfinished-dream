@@ -560,6 +560,66 @@ fill:'forwards'
 }).onfinish=()=>dust.remove();
 }
 });
+const secretLetters='IFELLFORYOU'.split('');
+const discoveredStars=new Set();
+let secretPlaying=false;
+ const secretMessages=[
+{
+title:"THE BEGINNING",
+letter:"I",
+text:"Every beautiful story begins with a moment that seems ordinary, until time reveals how extraordinary it really was."
+},
+{
+title:"THE MYSTERY",
+letter:"F",
+text:"There was always something about you that my mind could not explain, but my heart wanted to discover."
+},
+{
+title:"THE SMILE",
+letter:"E",
+text:"Some smiles disappear when we close our eyes. Yours somehow remains."
+},
+{
+title:"THE SILENCE",
+letter:"L",
+text:"Even in the longest silence, some thoughts never learned how to say goodbye."
+},
+{
+title:"THE DISTANCE",
+letter:"L",
+text:"Sometimes, someone can be far from our eyes and yet surprisingly close to our thoughts."
+},
+{
+title:"THE TIME",
+letter:"F",
+text:"Time can change many things, but some moments remain untouched by its passing."
+},
+{
+title:"THE CONNECTION",
+letter:"O",
+text:"Some conversations end with the last word. Others continue quietly in our imagination."
+},
+{
+title:"THE DESIRE",
+letter:"R",
+text:"Some kisses begin long before two pairs of lips ever meet."
+},
+{
+title:"THE DREAM",
+letter:"Y",
+text:"Perhaps the most beautiful dreams are the ones we remember even when we are awake."
+},
+{
+title:"THE UNSPOKEN",
+letter:"O",
+text:"There are feelings too delicate for words, yet too beautiful to remain forever hidden."
+},
+{
+title:"THE UNKNOWN",
+letter:"U",
+text:"Not every beautiful story needs to know its ending. Sometimes, the magic lies in what remains unwritten."
+}
+];
 const positions=[
 [18,23],[49,18],[80,27],
 [32,36],[65,40],[15,49],
@@ -591,7 +651,57 @@ cursor:pointer;
 opacity:0;
 `;
 layer.appendChild(star);
-star.addEventListener('click',()=>{try{
+star.addEventListener('click',()=>{
+ if(secretPlaying || discoveredStars.has(i)) return;
+secretPlaying=true;
+
+const message=secretMessages[i];
+
+const secret=document.createElement('div');
+
+secret.innerHTML=`
+<div style="font-size:12px;letter-spacing:4px;margin-bottom:18px;">
+${String(i+1).padStart(2,'0')} – ${message.title}
+</div>
+<div style="font-size:18px;line-height:1.7;">
+${message.text}
+</div>
+`;
+
+secret.style.cssText=`
+position:absolute;
+top:62%;
+left:50%;
+transform:translate(-50%,-50%);
+width:85%;
+max-width:420px;
+text-align:center;
+color:#ffe4a0;
+font-family:Georgia,serif;
+text-shadow:0 0 12px #c9a45c;
+pointer-events:none;
+z-index:100;
+opacity:0;
+`;
+
+layer.appendChild(secret);
+
+secret.animate([
+{opacity:0},
+{opacity:1,offset:0.15},
+{opacity:1,offset:0.85},
+{opacity:0}
+],{
+duration:10000,
+delay:1000,
+fill:'forwards'
+}).onfinish=()=>{
+secret.remove();
+discoveredStars.add(i);
+star.textContent=message.letter;
+secretPlaying=false;
+};
+try{
 const AudioClass=window.AudioContext||window.webkitAudioContext;
 if(AudioClass){
 const audio=window.starAudio||(window.starAudio=new AudioClass());
