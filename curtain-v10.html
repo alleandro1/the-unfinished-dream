@@ -735,6 +735,114 @@ sparkle.style.cssText=`
       },1800);
     },2000);
   });
+ setTimeout(()=>{
+  constellationStars.forEach((s)=>{
+    const rect=s.getBoundingClientRect();
+    const area=layer.getBoundingClientRect();
+
+    for(let p=0;p<24;p++){
+      const dust=document.createElement('div');
+      const size=1+Math.random()*3;
+      const dx=(Math.random()-0.5)*180;
+      const dy=(Math.random()-0.5)*140;
+
+      dust.style.cssText=`
+        position:absolute;
+        left:${rect.left+rect.width/2-area.left}px;
+        top:${rect.top+rect.height/2-area.top}px;
+        width:${size}px;
+        height:${size}px;
+        border-radius:50%;
+        background:#FFE8A3;
+        box-shadow:0 0 8px gold,0 0 16px #FFD700;
+        pointer-events:none;
+        z-index:300;
+      `;
+
+      layer.appendChild(dust);
+
+      dust.animate([
+        {opacity:0,transform:'scale(0)'},
+        {opacity:1,offset:0.2},
+        {opacity:0,transform:`translate(${dx}px,${dy}px) scale(0)`}
+      ],{
+        duration:2200+Math.random()*1000,
+        easing:'ease-out',
+        fill:'forwards'
+      }).onfinish=()=>dust.remove();
+    }
+
+    s.animate([
+      {opacity:1,filter:'brightness(1)'},
+      {opacity:1,filter:'brightness(3)',offset:0.25},
+      {opacity:0,filter:'blur(8px)'}
+    ],{
+      duration:2000,
+      fill:'forwards'
+    }).onfinish=()=>s.remove();
+  });
+},13000);
+ setTimeout(()=>{
+  const shootingStar=document.createElement('div');
+  shootingStar.style.cssText=`
+    position:absolute;
+    left:85%;
+    top:15%;
+    width:160px;
+    height:2px;
+    background:linear-gradient(90deg,transparent,#D4AF37,#FFFFFF);
+    box-shadow:0 0 10px gold,0 0 20px white;
+    pointer-events:none;
+    z-index:400;
+  `;
+  layer.appendChild(shootingStar);
+
+  shootingStar.animate([
+    {transform:'translate(0,0) rotate(-35deg)',opacity:0},
+    {opacity:1,offset:0.15},
+    {transform:'translate(-85vw,55vh) rotate(-35deg)',opacity:0}
+  ],{
+    duration:2400,
+    easing:'ease-in-out',
+    fill:'forwards'
+  }).onfinish=()=>shootingStar.remove();
+
+  setTimeout(()=>{
+    const wish=document.createElement('div');
+    wish.innerHTML=`
+      Make a wish, nebuno…<br>
+      <span style="font-size:16px;font-style:italic;">
+      And keep it as your own little secret.
+      </span>
+    `;
+    wish.style.cssText=`
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      width:90%;
+      text-align:center;
+      font-family:Georgia,serif;
+      font-size:24px;
+      line-height:1.9;
+      color:#FFE4A0;
+      text-shadow:0 0 15px gold;
+      pointer-events:none;
+      z-index:400;
+    `;
+    layer.appendChild(wish);
+
+    wish.animate([
+      {opacity:0},
+      {opacity:1,offset:0.15},
+      {opacity:1,offset:0.85},
+      {opacity:0}
+    ],{
+      duration:18000,
+      fill:'forwards'
+    }).onfinish=()=>wish.remove();
+  },2500);
+},16500);
 }
 positions.forEach(([x,y],i)=>{
 const star=document.createElement('button');
