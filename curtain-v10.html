@@ -758,17 +758,17 @@ sparkle.style.cssText=`
 
     s.style.visibility='hidden';
 
-    for(let y=0;y<canvas.height;y+=2){
-      for(let x=0;x<canvas.width;x+=2){
+    for(let y=0;y<canvas.height;y+=1){
+  for(let x=0;x<canvas.width;x+=1){
 
         if(pixels[(y*canvas.width+x)*4+3]<100)continue;
 
         const px=rect.left-area.left+x;
         const py=rect.top-area.top+y;
         const dust=document.createElement('div');
-        const size=1+Math.random()*1.5;
-        const driftX=(Math.random()-0.5)*90;
-        const driftY=(Math.random()-0.5)*90;
+        const size=0.6+Math.random()*2.2;
+const driftX=(Math.random()-0.5)*area.width*0.85;
+const driftY=(Math.random()-0.5)*area.height*0.65;
 
         dust.style.cssText=`
           position:absolute;
@@ -786,18 +786,19 @@ sparkle.style.cssText=`
         layer.appendChild(dust);
 
         dust.animate([
-          {opacity:1,transform:'translate(0,0)',offset:0},
-          {opacity:1,transform:'translate(0,0)',offset:0.08},
-          {opacity:0.8,transform:`translate(${driftX}px,${driftY}px)`,offset:0.25},
-          {opacity:1,transform:`translate(${driftX*2}px,${driftY*2}px)`,offset:0.45},
-          {opacity:0.7,transform:`translate(${(targetX-px)*0.65}px,${(targetY-py)*0.65}px)`,offset:0.75},
-          {opacity:1,transform:`translate(${targetX-px}px,${targetY-py}px)`,offset:0.98},
-          {opacity:0,transform:`translate(${targetX-px}px,${targetY-py}px) scale(0.2)`,offset:1}
-        ],{
-          duration:15500+Math.random()*1000,
-          easing:'linear',
-          fill:'both'
-        }).onfinish=()=>dust.remove();
+  {opacity:1,transform:'translate(0,0) scale(1)',offset:0},
+  {opacity:0.6,transform:`translate(${driftX*0.5}px,${driftY*0.5}px) scale(1.3)`,offset:0.12},
+  {opacity:1,transform:`translate(${driftX}px,${driftY}px) scale(1.6)`,offset:0.25},
+  {opacity:0.5,transform:`translate(${driftX*1.2}px,${driftY*1.2}px) scale(0.8)`,offset:0.4},
+  {opacity:1,transform:`translate(${driftX*0.6+(targetX-px)*0.4}px,${driftY*0.6+(targetY-py)*0.4}px) scale(1.4)`,offset:0.6},
+  {opacity:0.8,transform:`translate(${(targetX-px)*0.8}px,${(targetY-py)*0.8}px) scale(1)`,offset:0.8},
+  {opacity:1,transform:`translate(${targetX-px}px,${targetY-py}px) scale(0.5)`,offset:0.98},
+  {opacity:0,transform:`translate(${targetX-px}px,${targetY-py}px) scale(0)`,offset:1}
+],{
+  duration:16000,
+  easing:'linear',
+  fill:'both'
+}).onfinish=()=>dust.remove();
       }
     }
 
