@@ -797,96 +797,89 @@ sparkle.style.cssText=`
     }).onfinish=()=>s.remove();
   });
 
-  setTimeout(()=>{
-    const newborn=document.createElement('div');
-
-    newborn.textContent='✦';
-
-    newborn.style.cssText=`
-      position:absolute;
-      left:85%;
-      top:15%;
-      transform:translate(-50%,-50%);
-      font-size:42px;
-      color:#FFF8DC;
-      text-shadow:0 0 10px white,0 0 25px gold,0 0 50px gold;
-      pointer-events:none;
-      z-index:510;
-    `;
-
-    layer.appendChild(newborn);
-
-    newborn.animate([
-      {opacity:0,transform:'translate(-50%,-50%) scale(0.1)'},
-      {opacity:0.8,transform:'translate(-50%,-50%) scale(0.8)',offset:0.35},
-      {opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:0.6},
-      {opacity:1,transform:'translate(-50%,-50%) scale(1.6)',filter:'brightness(3)',offset:0.8},
-      {opacity:0,transform:'translate(-50%,-50%) scale(0.8)'}
-    ],{
-      duration:3000,
-      fill:'both'
-    }).onfinish=()=>newborn.remove();
-
-  },13000);
+  
 
 },13000);
  setTimeout(()=>{
   const shootingStar=document.createElement('div');
-  shootingStar.style.cssText=`
-    position:absolute;
-    left:85%;
-    top:15%;
-    width:220px;
-    height:4px;
-    background:linear-gradient(90deg,#fff, #FFE8A3 5%,gold 20%,transparent 100%);
-    box-shadow:0 0 8px gold,0 0 15px #FFE8A3;
-    pointer-events:none;
-    z-index:400;
-  `;
-  layer.appendChild(shootingStar);
-const trailTimer=setInterval(()=>{
-  if(!shootingStar.isConnected){
-    clearInterval(trailTimer);
-    return;
-  }
-  const r=shootingStar.getBoundingClientRect();
-  const a=layer.getBoundingClientRect();
 
-  for(let i=0;i<4;i++){
-    const spark=document.createElement('span');
-    const size=0.7+Math.random()*2.5;
-    spark.style.cssText=`
-      position:absolute;
-      left:${r.left-a.left}px;
-      top:${r.bottom-a.top}px;
-      width:${size}px;
-      height:${size}px;
-      border-radius:50%;
-      background:#FFF4C2;
-      box-shadow:0 0 5px gold,0 0 10px gold;
-      pointer-events:none;
-      z-index:399;
-    `;
-    layer.appendChild(spark);
-    spark.animate([
-      {opacity:1,transform:'scale(1)'},
-      {opacity:0.6,offset:0.4},
-      {opacity:0,transform:`translate(${Math.random()*50}px,${Math.random()*40-20}px) scale(0)`}
-    ],{
-      duration:1000+Math.random()*1800,
-      fill:'forwards'
-    }).onfinish=()=>spark.remove();
-  }
-},45);
+shootingStar.style.cssText=`
+  position:absolute;
+  left:85%;
+  top:15%;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#fff8dc 25%,#ffe4a0 50%,transparent 75%);
+  box-shadow:0 0 8px white,0 0 20px gold,0 0 40px #ffe4a0;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:510;
+`;
+
+shootingStar.innerHTML=`
+  <div style="position:absolute;left:50%;top:50%;width:64px;height:2px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,white,transparent);"></div>
+  <div style="position:absolute;left:50%;top:50%;width:2px;height:64px;transform:translate(-50%,-50%);background:linear-gradient(transparent,white,transparent);"></div>
+`;
+
+layer.appendChild(shootingStar);
+
+shootingStar.animate([
+  {opacity:0,transform:'translate(-50%,-50%) scale(0.2)'},
+  {opacity:1,transform:'translate(-50%,-50%) scale(1.3)',offset:0.3},
+  {opacity:0.7,transform:'translate(-50%,-50%) scale(0.8)',offset:0.55},
+  {opacity:1,transform:'translate(-50%,-50%) scale(1.5)',offset:0.8},
+  {opacity:1,transform:'translate(-50%,-50%) scale(1)'}
+],{
+  duration:3000,
+  fill:'forwards'
+}).onfinish=()=>{
+
+  const trailTimer=setInterval(()=>{
+    const r=shootingStar.getBoundingClientRect();
+    const a=layer.getBoundingClientRect();
+
+    for(let i=0;i<5;i++){
+      const spark=document.createElement('div');
+      const size=1+Math.random()*3;
+
+      spark.style.cssText=`
+        position:absolute;
+        left:${r.left+r.width/2-a.left}px;
+        top:${r.top+r.height/2-a.top}px;
+        width:${size}px;
+        height:${size}px;
+        border-radius:50%;
+        background:#FFF4C2;
+        box-shadow:0 0 6px gold,0 0 12px white;
+        pointer-events:none;
+        z-index:509;
+      `;
+
+      layer.appendChild(spark);
+
+      spark.animate([
+        {opacity:1,transform:'scale(1)'},
+        {opacity:0,transform:`translate(${Math.random()*35}px,${-Math.random()*25}px) scale(0)`}
+      ],{
+        duration:1200+Math.random()*1800,
+        fill:'forwards'
+      }).onfinish=()=>spark.remove();
+    }
+  },35);
+
   shootingStar.animate([
-    {transform:'translate(0,0) rotate(-35deg)',opacity:0},
-    {opacity:1,offset:0.15},
-    {transform:'translate(-85vw,55vh) rotate(-35deg)',opacity:0}
+    {transform:'translate(-50%,-50%) scale(1)',opacity:1},
+    {transform:'translate(calc(-50% - 85vw),calc(-50% + 55vh)) scale(0.5)',opacity:0}
   ],{
     duration:5500,
-    easing:'linear',
+    easing:'ease-in',
     fill:'forwards'
-  }).onfinish=()=>shootingStar.remove();
+  }).onfinish=()=>{
+    clearInterval(trailTimer);
+    shootingStar.remove();
+  };
+};
 
   setTimeout(()=>{
     const wish=document.createElement('div');
@@ -922,7 +915,7 @@ const trailTimer=setInterval(()=>{
       duration:18000,
       fill:'forwards'
     }).onfinish=()=>wish.remove();
- },6500); 
+ },9500); 
 },29000);
 }
 positions.forEach(([x,y],i)=>{
