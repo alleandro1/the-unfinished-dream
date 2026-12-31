@@ -742,63 +742,67 @@ sparkle.style.cssText=`
 
   constellationStars.forEach((s)=>{
     const rect=s.getBoundingClientRect();
-    const x=rect.left+rect.width/2-area.left;
-    const y=rect.top+rect.height/2-area.top;
+    const style=getComputedStyle(s);
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.ceil(rect.width);
+    canvas.height=Math.ceil(rect.height);
 
-    s.getAnimations().forEach(a=>a.cancel());
-    s.style.opacity='1';
+    const ctx=canvas.getContext('2d');
+    ctx.font=`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    ctx.textAlign='center';
+    ctx.textBaseline='middle';
+    ctx.fillStyle='white';
+    ctx.fillText(s.textContent,canvas.width/2,canvas.height/2);
 
-    for(let p=0;p<80;p++){
-      const dust=document.createElement('span');
-      const size=0.5+Math.random()*1.8;
-      const dx=area.width*(0.05+Math.random()*0.9)-x;
-      const dy=area.height*(0.05+Math.random()*0.9)-y;
-      const driftX=(Math.random()-0.5)*70;
-      const driftY=(Math.random()-0.5)*70;
+    const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
 
-      dust.style.cssText=`
-        position:absolute;
-        left:${x}px;
-        top:${y}px;
-        width:${size}px;
-        height:${size}px;
-        border-radius:50%;
-        background:#FFE8A3;
-        box-shadow:0 0 3px gold,0 0 6px #FFE8A3;
-        pointer-events:none;
-        z-index:500;
-      `;
+    s.style.visibility='hidden';
 
-      layer.appendChild(dust);
+    for(let y=0;y<canvas.height;y+=2){
+      for(let x=0;x<canvas.width;x+=2){
 
-      dust.animate([
-        {opacity:0,transform:'scale(0)',offset:0},
-        {opacity:1,transform:`translate(${dx*0.4}px,${dy*0.4}px) scale(1)`,offset:0.15},
-        {opacity:0.7,transform:`translate(${dx}px,${dy}px) scale(1)`,offset:0.4},
-        {opacity:1,transform:`translate(${dx+driftX}px,${dy+driftY}px) scale(0.8)`,offset:0.55},
-        {opacity:0.8,transform:`translate(${(dx+targetX-x)/2}px,${(dy+targetY-y)/2}px) scale(0.7)`,offset:0.8},
-        {opacity:1,transform:`translate(${targetX-x}px,${targetY-y}px) scale(0.4)`,offset:0.97},
-        {opacity:0,transform:`translate(${targetX-x}px,${targetY-y}px) scale(0)`,offset:1}
-      ],{
-        duration:12000+Math.random()*1000,
-        delay:Math.random()*1000,
-        easing:'linear',
-        fill:'both'
-      }).onfinish=()=>dust.remove();
+        if(pixels[(y*canvas.width+x)*4+3]<100)continue;
+
+        const px=rect.left-area.left+x;
+        const py=rect.top-area.top+y;
+        const dust=document.createElement('div');
+        const size=1+Math.random()*1.5;
+        const driftX=(Math.random()-0.5)*90;
+        const driftY=(Math.random()-0.5)*90;
+
+        dust.style.cssText=`
+          position:absolute;
+          left:${px}px;
+          top:${py}px;
+          width:${size}px;
+          height:${size}px;
+          border-radius:50%;
+          background:#FFE8A3;
+          box-shadow:0 0 4px gold,0 0 8px gold;
+          pointer-events:none;
+          z-index:500;
+        `;
+
+        layer.appendChild(dust);
+
+        dust.animate([
+          {opacity:1,transform:'translate(0,0)',offset:0},
+          {opacity:1,transform:'translate(0,0)',offset:0.08},
+          {opacity:0.8,transform:`translate(${driftX}px,${driftY}px)`,offset:0.25},
+          {opacity:1,transform:`translate(${driftX*2}px,${driftY*2}px)`,offset:0.45},
+          {opacity:0.7,transform:`translate(${(targetX-px)*0.65}px,${(targetY-py)*0.65}px)`,offset:0.75},
+          {opacity:1,transform:`translate(${targetX-px}px,${targetY-py}px)`,offset:0.98},
+          {opacity:0,transform:`translate(${targetX-px}px,${targetY-py}px) scale(0.2)`,offset:1}
+        ],{
+          duration:15500+Math.random()*1000,
+          easing:'linear',
+          fill:'both'
+        }).onfinish=()=>dust.remove();
+      }
     }
 
-    s.animate([
-      {opacity:1,filter:'brightness(1)'},
-      {opacity:1,filter:'brightness(3)'},
-      {opacity:0,filter:'blur(4px)'}
-    ],{
-      duration:3000,
-      fill:'forwards'
-    }).onfinish=()=>s.remove();
+    s.remove();
   });
-
-  
-
 },13000);
  setTimeout(()=>{
   const shootingStar=document.createElement('div');
