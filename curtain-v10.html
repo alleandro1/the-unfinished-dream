@@ -785,17 +785,21 @@ const driftY=(Math.random()-0.5)*area.height*0.65;
 
         layer.appendChild(dust);
 
-        dust.animate([
+        const flightTime=10500+Math.random()*5500;
+const swirlX=(Math.random()-0.5)*100;
+const swirlY=(Math.random()-0.5)*80;
+const shimmer=Math.random();
+
+dust.animate([
   {opacity:1,transform:'translate(0,0) scale(1)',offset:0},
-  {opacity:0.6,transform:`translate(${driftX*0.5}px,${driftY*0.5}px) scale(1.3)`,offset:0.12},
-  {opacity:1,transform:`translate(${driftX}px,${driftY}px) scale(1.6)`,offset:0.25},
-  {opacity:0.5,transform:`translate(${driftX*1.2}px,${driftY*1.2}px) scale(0.8)`,offset:0.4},
-  {opacity:1,transform:`translate(${driftX*0.6+(targetX-px)*0.4}px,${driftY*0.6+(targetY-py)*0.4}px) scale(1.4)`,offset:0.6},
-  {opacity:0.8,transform:`translate(${(targetX-px)*0.8}px,${(targetY-py)*0.8}px) scale(1)`,offset:0.8},
-  {opacity:1,transform:`translate(${targetX-px}px,${targetY-py}px) scale(0.5)`,offset:0.98},
+  {opacity:0.4+shimmer*0.6,transform:`translate(${driftX}px,${driftY}px) scale(1.3)`,offset:0.25},
+  {opacity:0.9,transform:`translate(${driftX+swirlX}px,${driftY+swirlY}px) scale(0.8)`,offset:0.4},
+  {opacity:0.4,transform:`translate(${(targetX-px)*0.5+swirlX}px,${(targetY-py)*0.5+swirlY}px) scale(1.2)`,offset:0.6},
+  {opacity:0.7,transform:`translate(${(targetX-px)*0.85+swirlX*0.3}px,${(targetY-py)*0.85+swirlY*0.3}px) scale(0.6)`,offset:0.8},
+  {opacity:0.2,transform:`translate(${targetX-px}px,${targetY-py}px) scale(0.2)`,offset:0.96},
   {opacity:0,transform:`translate(${targetX-px}px,${targetY-py}px) scale(0)`,offset:1}
 ],{
-  duration:16000,
+  duration:flightTime,
   easing:'linear',
   fill:'both'
 }).onfinish=()=>dust.remove();
@@ -822,10 +826,7 @@ shootingStar.style.cssText=`
   z-index:510;
 `;
 
-shootingStar.innerHTML=`
-  <div style="position:absolute;left:50%;top:50%;width:64px;height:2px;transform:translate(-50%,-50%);background:linear-gradient(90deg,transparent,white,transparent);"></div>
-  <div style="position:absolute;left:50%;top:50%;width:2px;height:64px;transform:translate(-50%,-50%);background:linear-gradient(transparent,white,transparent);"></div>
-`;
+shootingStar.innerHTML='';
 
 layer.appendChild(shootingStar);
 
@@ -841,37 +842,45 @@ shootingStar.animate([
 }).onfinish=()=>{
 
   const trailTimer=setInterval(()=>{
-    const r=shootingStar.getBoundingClientRect();
-    const a=layer.getBoundingClientRect();
+  const r=shootingStar.getBoundingClientRect();
+  const a=layer.getBoundingClientRect();
 
-    for(let i=0;i<5;i++){
-      const spark=document.createElement('div');
-      const size=1+Math.random()*3;
+  for(let i=0;i<8;i++){
+    const spark=document.createElement('div');
+    const size=0.6+Math.random()*2.8;
+    const dx=(Math.random()-0.5)*100;
+    const dy=(Math.random()-0.5)*80;
+    const color=['#FFFFFF','#FFE8A3','#FFD700','#FFF4D6'][Math.floor(Math.random()*4)];
 
-      spark.style.cssText=`
-        position:absolute;
-        left:${r.left+r.width/2-a.left}px;
-        top:${r.top+r.height/2-a.top}px;
-        width:${size}px;
-        height:${size}px;
-        border-radius:50%;
-        background:#FFF4C2;
-        box-shadow:0 0 6px gold,0 0 12px white;
-        pointer-events:none;
-        z-index:509;
-      `;
+    spark.style.cssText=`
+      position:absolute;
+      left:${r.left+r.width/2-a.left+(Math.random()-0.5)*12}px;
+      top:${r.top+r.height/2-a.top+(Math.random()-0.5)*12}px;
+      width:${size}px;
+      height:${size}px;
+      border-radius:50%;
+      background:${color};
+      box-shadow:0 0 4px ${color},0 0 7px ${color};
+      pointer-events:none;
+      z-index:509;
+    `;
 
-      layer.appendChild(spark);
+    layer.appendChild(spark);
 
-      spark.animate([
-        {opacity:1,transform:'scale(1)'},
-        {opacity:0,transform:`translate(${Math.random()*35}px,${-Math.random()*25}px) scale(0)`}
-      ],{
-        duration:1200+Math.random()*1800,
-        fill:'forwards'
-      }).onfinish=()=>spark.remove();
-    }
-  },35);
+    spark.animate([
+      {opacity:0.9,transform:'translate(0,0) scale(0.7)'},
+      {opacity:0.3,offset:0.2},
+      {opacity:1,offset:0.35},
+      {opacity:0.2,offset:0.55},
+      {opacity:0.8,offset:0.7},
+      {opacity:0,transform:`translate(${dx}px,${dy}px) scale(0.1)`}
+    ],{
+      duration:1800+Math.random()*2200,
+      easing:'ease-out',
+      fill:'forwards'
+    }).onfinish=()=>spark.remove();
+  }
+},40);
 
   shootingStar.animate([
     {transform:'translate(-50%,-50%) scale(1)',opacity:1},
